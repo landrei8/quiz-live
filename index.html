@@ -153,8 +153,8 @@ function say(t){
  } else if(voice&&window.speechSynthesis){
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(t);u.lang='ro-RO';
-  const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ro'));if(v)u.voice=v;
-  speechSynthesis.speak(u);
+  const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ro'));
+  if(v){u.voice=v;speechSynthesis.speak(u)} // fără voce românească tăcem, nu citim cu accent englez
  }
 }
 function toast(t){$('toast').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',3000)}
@@ -334,7 +334,7 @@ function clearSim(){gifters.forEach((d,n)=>{if(players.get(n)?.sim)gifters.delet
 // Legătura cu programul de pe PC (pasul 3). Dacă nu rulează, quiz-ul merge singur în mod test.
 function connect(){
  let ws;try{ws=new WebSocket('ws://localhost:8765')}catch(e){return}
- ws.onopen=()=>{bridge=ws;sim=false;clearSim();$('simS').textContent='OPRIT (chat real)'};
+ ws.onopen=()=>{bridge=ws;window.speechSynthesis&&speechSynthesis.cancel();sim=false;clearSim();$('simS').textContent='OPRIT (chat real)'};
  ws.onmessage=e=>{try{const d=JSON.parse(e.data);
   if(d.type==='audio')playVoice(d);
   if(d.type==='chat')Live.chat(d.user,d.text);
