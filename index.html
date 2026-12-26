@@ -95,29 +95,41 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Se
 </div>
 <script>
 // Întrebări: [categorie, întrebare, corect, greșit, greșit]
-const SETS = {
- "GEOGRAFIE":[["Care este capitala Australiei?","Canberra","Sydney","Melbourne"],["Ce râu trece prin Budapesta?","Dunărea","Tisa","Rinul"],["Care este cel mai înalt vârf din România?","Moldoveanu","Negoiu","Omu"],["În ce țară se află orașul Marrakech?","Maroc","Egipt","Tunisia"],["Care este cel mai mare ocean?","Pacific","Atlantic","Indian"]],
- "ISTORIE":[["În ce an a avut loc Mica Unire?","1859","1877","1918"],["Cine a fost domnitorul Unirii Principatelor?","Alexandru Ioan Cuza","Carol I","Mihai Viteazul"],["În ce an a căzut Zidul Berlinului?","1989","1985","1991"],["Cine a condus Moldova între 1457 și 1504?","Ștefan cel Mare","Petru Rareș","Alexandru cel Bun"],["Ce popor a construit Machu Picchu?","Incașii","Aztecii","Mayașii"]],
- "ȘTIINȚĂ":[["Care este simbolul chimic al aurului?","Au","Ag","Fe"],["Ce planetă este cea mai apropiată de Soare?","Mercur","Venus","Marte"],["Ce gaz absorb plantele la fotosinteză?","Dioxid de carbon","Oxigen","Azot"],["Câte oase are de obicei un adult?","206","186","256"],["La câte grade Celsius fierbe apa la nivelul mării?","100","90","110"]],
- "ROMÂNIA":[["Cine a scris „Amintiri din copilărie”?","Ion Creangă","Ion Luca Caragiale","Mihai Eminescu"],["Ce sculptor a creat Coloana Infinitului?","Constantin Brâncuși","Ion Jalea","Dimitrie Paciurea"],["În ce oraș se află Coloana Infinitului?","Târgu Jiu","Craiova","Pitești"],["Ce mare mărginește România?","Marea Neagră","Marea Adriatică","Marea Egee"],["Cine a compus „Rapsodia Română”?","George Enescu","Ciprian Porumbescu","Anton Pann"]],
- "DIVERSE":[["Câte minute are o zi?","1440","1240","1640"],["Câte laturi are un hexagon?","6","5","8"],["Care este cel mai mare animal de pe Pământ?","Balena albastră","Elefantul african","Cașalotul"],["Câți jucători de handbal are o echipă pe teren?","7","6","8"],["Ce număr roman este L?","50","100","500"]]
+const SETS={
+ "GEOGRAFIE":[["Care este capitala Australiei?","Canberra","Sydney","Melbourne"],["Care este capitala Canadei?","Ottawa","Toronto","Montreal"],["Care este capitala Braziliei?","Brasília","Rio de Janeiro","São Paulo"],["Care este capitala Turciei?","Ankara","Istanbul","Izmir"],["Care este capitala Elveției?","Berna","Zürich","Geneva"],["Care este capitala Marocului?","Rabat","Casablanca","Marrakech"],["Care este capitala Spaniei?","Madrid","Barcelona","Valencia"],["Care este capitala Japoniei?","Tokyo","Osaka","Kyoto"],["Care este capitala Egiptului?","Cairo","Alexandria","Luxor"],["Care este capitala Portugaliei?","Lisabona","Porto","Faro"],["Care este capitala Norvegiei?","Oslo","Bergen","Stockholm"],["Care este capitala Greciei?","Atena","Salonic","Patras"],["Care este capitala Argentinei?","Buenos Aires","Córdoba","Santiago"],["Care este capitala Republicii Moldova?","Chișinău","Bălți","Orhei"],["Ce râu trece prin Budapesta?","Dunărea","Tisa","Vltava"],["Ce râu trece prin Paris?","Sena","Loara","Ron"],["Care este cel mai mare ocean?","Pacific","Atlantic","Indian"],["În ce țară se află orașul Marrakech?","Maroc","Tunisia","Iordania"],["Pe ce continent se află Peru?","America de Sud","Africa","Asia"],["Care este cea mai mare țară din lume ca suprafață?","Rusia","Canada","China"]],
+ "ISTORIE":[["În ce an a avut loc Mica Unire?","1859","1877","1918"],["Cine a fost domnitorul Unirii Principatelor?","Alexandru Ioan Cuza","Carol I","Mihai Viteazul"],["În ce an a avut loc Marea Unire?","1918","1919","1859"],["În ce an a căzut Zidul Berlinului?","1989","1985","1991"],["Cine a condus Moldova între 1457 și 1504?","Ștefan cel Mare","Petru Rareș","Alexandru cel Bun"],["Ce popor a construit Machu Picchu?","Incașii","Aztecii","Mayașii"],["În ce an a început Primul Război Mondial?","1914","1912","1916"],["În ce an s-a terminat al Doilea Război Mondial?","1945","1944","1947"],["În ce an a ajuns Columb în America?","1492","1453","1519"],["În ce an a ajuns primul om pe Lună?","1969","1961","1972"],["Cine a fost primul om pe Lună?","Neil Armstrong","Buzz Aldrin","Iuri Gagarin"],["Cine a fost primul om în spațiu?","Iuri Gagarin","Neil Armstrong","John Glenn"],["Cine a fost primul rege al României?","Carol I","Ferdinand I","Carol al II-lea"],["În ce an a avut loc Revoluția Română?","1989","1990","1977"],["Ce domnitor l-a inspirat pe Dracula?","Vlad Țepeș","Mircea cel Bătrân","Radu cel Frumos"],["În ce an a început Revoluția Franceză?","1789","1776","1804"],["Unde au fost construite piramidele de la Giza?","Egipt","Mexic","Irak"],["Cine a fost primul președinte al SUA?","George Washington","Abraham Lincoln","Thomas Jefferson"],["Ce oraș a fost acoperit de Vezuviu în anul 79?","Pompeii","Atena","Cartagina"],["Cum se numea țara locuitorilor conduși de Decebal?","Dacia","Tracia","Galia"]],
+ "ȘTIINȚĂ":[["Care este simbolul chimic al aurului?","Au","Ag","Al"],["Care este simbolul chimic al fierului?","Fe","F","Fr"],["Care este simbolul chimic al argintului?","Ag","Ar","Au"],["Care este formula apei?","H2O","CO2","O2"],["Ce planetă este cea mai apropiată de Soare?","Mercur","Venus","Marte"],["Care este cea mai mare planetă din Sistemul Solar?","Jupiter","Saturn","Neptun"],["Ce planetă este numită Planeta Roșie?","Marte","Venus","Jupiter"],["Ce gaz absorb plantele la fotosinteză?","Dioxid de carbon","Oxigen","Azot"],["Ce gaz este cel mai răspândit în aer?","Azot","Oxigen","Dioxid de carbon"],["Câte oase are de obicei un adult?","206","186","256"],["La câte grade fierbe apa la nivelul mării?","100 °C","90 °C","110 °C"],["La câte grade îngheață apa?","0 °C","4 °C","-10 °C"],["Ce organ pompează sângele în corp?","Inima","Ficatul","Plămânul"],["Care este cel mai mare organ al corpului?","Pielea","Ficatul","Creierul"],["Care este steaua cea mai apropiată de Pământ?","Soarele","Sirius","Steaua Polară"],["În ce unitate se măsoară forța?","Newton","Joule","Watt"],["Ce instrument măsoară temperatura?","Termometrul","Barometrul","Higrometrul"],["Câte planete are Sistemul Solar?","8","9","7"],["Cine a formulat teoria relativității?","Albert Einstein","Isaac Newton","Niels Bohr"],["Ce vitamină produce pielea la soare?","Vitamina D","Vitamina C","Vitamina K"]],
+ "ROMÂNIA":[["Cine a scris „Amintiri din copilărie”?","Ion Creangă","I. L. Caragiale","Mihai Eminescu"],["Cine a scris poezia „Luceafărul”?","Mihai Eminescu","George Coșbuc","Vasile Alecsandri"],["Cine a scris „O scrisoare pierdută”?","I. L. Caragiale","Ion Creangă","Liviu Rebreanu"],["Cine a scris romanul „Ion”?","Liviu Rebreanu","Marin Preda","Mihail Sadoveanu"],["Cine a scris „Moromeții”?","Marin Preda","Liviu Rebreanu","G. Călinescu"],["Cine a scris „Baltagul”?","Mihail Sadoveanu","Marin Preda","Camil Petrescu"],["Ce sculptor a creat Coloana Infinitului?","Constantin Brâncuși","Ion Jalea","Dimitrie Paciurea"],["În ce oraș se află Coloana Infinitului?","Târgu Jiu","Craiova","Pitești"],["Ce mare mărginește România?","Marea Neagră","Marea Adriatică","Marea Egee"],["Care este cel mai înalt vârf din România?","Moldoveanu","Negoiu","Omu"],["Cine a compus „Rapsodia Română”?","George Enescu","Ciprian Porumbescu","Anton Pann"],["Care este moneda României?","Leul","Euro","Zlotul"],["Ce culori are steagul României?","Albastru galben roșu","Roșu alb verde","Albastru alb roșu"],["În ce oraș se află Palatul Culturii?","Iași","Cluj-Napoca","Sibiu"],["În ce județ se află Castelul Peleș?","Prahova","Brașov","Argeș"],["În ce oraș se află Castelul Corvinilor?","Hunedoara","Deva","Alba Iulia"],["În ce oraș se află Biserica Neagră?","Brașov","Sighișoara","Sibiu"],["Ce gimnastă a luat primul 10 olimpic la gimnastică?","Nadia Comăneci","Ecaterina Szabo","Simona Amânar"],["Cine a câștigat Wimbledon în 2019, la simplu feminin?","Simona Halep","Serena Williams","Sorana Cîrstea"],["Când este Ziua Națională a României?","1 Decembrie","24 Ianuarie","10 Mai"]],
+ "DIVERSE":[["Câte minute are o zi?","1440","1240","1640"],["Câte secunde are o oră?","3600","360","6000"],["Câte laturi are un hexagon?","6","5","8"],["Câte laturi are un octogon?","8","6","10"],["Câte grade are un unghi drept?","90","45","180"],["Suma unghiurilor unui triunghi este de...","180°","90°","360°"],["Cât face 7 x 8?","56","54","64"],["Cât face 12 x 12?","144","124","132"],["Cât este 25% din 200?","50","25","75"],["Ce număr roman este L?","50","100","500"],["Ce număr roman este C?","100","50","1000"],["Câte zile are un an bisect?","366","365","364"],["Câte cărți are un pachet fără jokeri?","52","48","54"],["Câte pătrate are o tablă de șah?","64","32","81"],["Câte culori are curcubeul, în mod tradițional?","7","5","9"],["Câte inele are simbolul olimpic?","5","4","6"],["Câți jucători de handbal are o echipă pe teren?","7","6","8"],["Câți jucători de baschet are o echipă pe teren?","5","6","7"],["Câte litere are alfabetul limbii române?","31","26","29"],["Ce culoare obții din albastru și galben?","Verde","Mov","Portocaliu"]],
+ "FOTBAL":[["Câți jucători are o echipă de fotbal pe teren?","11","10","12"],["Cât durează un meci, fără prelungiri?","90 de minute","80 de minute","100 de minute"],["Cine a câștigat Campionatul Mondial din 2022?","Argentina","Franța","Brazilia"],["Cine a câștigat Campionatul Mondial din 2018?","Franța","Croația","Belgia"],["Cine a câștigat Campionatul Mondial din 2014?","Germania","Argentina","Spania"],["Cine a câștigat Campionatul Mondial din 2010?","Spania","Olanda","Germania"],["De la câți metri se bate penalty-ul?","11","9","13"],["Ce fotbalist român e supranumit „Regele”?","Gheorghe Hagi","Adrian Mutu","Gheorghe Popescu"],["Cine a câștigat Campionatul Mondial din 2026?","Spania","Argentina","Franța"],["Din ce țară este Cristiano Ronaldo?","Portugalia","Spania","Brazilia"],["Din ce țară este Lionel Messi?","Argentina","Uruguay","Spania"],["Din ce țară era Pelé?","Brazilia","Argentina","Portugalia"],["Ce club din Madrid are cele mai multe Ligi ale Campionilor?","Real Madrid","Atlético","Getafe"],["Care e stadionul istoric al FC Barcelona?","Camp Nou","Bernabéu","San Siro"],["Ce club englez joacă pe stadionul Anfield?","Liverpool","Everton","Arsenal"],["Din ce oraș este Juventus?","Torino","Milano","Roma"],["Câte goluri înseamnă un hat-trick?","3","2","4"],["Cine poate prinde mingea cu mâna în careu?","Portarul","Căpitanul","Fundașul"],["Ce echipă din România a câștigat CCE în 1986?","Steaua","Dinamo","Craiova"],["La câți ani se ține Campionatul Mondial?","4","2","5"]],
+ "MAȘINI":[["În ce localitate se află uzina Dacia?","Mioveni","Craiova","Brașov"],["Ce marcă are patru inele în siglă?","Audi","BMW","Opel"],["În ce oraș are sediul BMW?","München","Stuttgart","Berlin"],["În ce localitate are sediul Ferrari?","Maranello","Monza","Torino"],["Ce firmă produce Model 3?","Tesla","Volvo","Toyota"],["Din ce țară provine Toyota?","Japonia","Coreea de Sud","China"],["Din ce țară provine Hyundai?","Coreea de Sud","Japonia","China"],["Din ce țară provine Volvo?","Suedia","Germania","Norvegia"],["Din ce țară provine Škoda?","Cehia","Polonia","Austria"],["Din ce țară provine Renault?","Franța","Italia","Spania"],["Din ce țară provine Fiat?","Italia","Franța","Spania"],["Ce marcă are un cal cabrat în siglă?","Ferrari","Lamborghini","Fiat"],["Ce marcă are un taur în siglă?","Lamborghini","Ferrari","Maserati"],["Ce marcă produce modelul Golf?","Volkswagen","Ford","Opel"],["Ce marcă produce modelul Duster?","Dacia","Fiat","Seat"],["Ce marcă produce modelul Mustang?","Ford","Chevrolet","Dodge"],["Ce marcă produce modelul 911?","Porsche","BMW","Audi"],["Ce pedală oprește mașina?","Frâna","Ambreiajul","Accelerația"],["Ce combustibil folosește un motor TDI?","Motorină","Benzină","GPL"],["Ce marcă are un leu în siglă?","Peugeot","Citroën","Renault"]],
+ "MUZICĂ":[["Câte corzi are o chitară clasică?","6","4","7"],["Câte corzi are o vioară?","4","5","6"],["Cine a fost solistul trupei Queen?","Freddie Mercury","David Bowie","Elton John"],["Din ce oraș provin The Beatles?","Liverpool","Londra","Manchester"],["Câte clape are un pian standard?","88","76","96"],["Cine este numit „Regele muzicii pop”?","Michael Jackson","Elvis Presley","Prince"],["Cine este numit „Regele rock and roll”?","Elvis Presley","Chuck Berry","Michael Jackson"],["Ce compozitor a rămas surd spre finalul vieții?","Beethoven","Mozart","Vivaldi"],["Cine a compus „Anotimpurile”?","Vivaldi","Bach","Haydn"],["Cine a compus „Flautul fermecat”?","Mozart","Verdi","Wagner"],["Câte note are gama do major, fără repetare?","7","5","8"],["La ce instrument se cântă cu bețe?","Tobe","Flaut","Harpă"],["Care instrument este de suflat?","Trompeta","Violoncelul","Harpa"],["Care dintre acestea este o trupă rock din România?","Iris","ABBA","Scorpions"],["Cine a cântat „Ciuleandra” și a fost numită „Pasărea măiastră”?","Maria Tănase","Angela Similea","Margareta Pâslaru"],["Ce trupă are solist pe Dan Bittman?","Holograf","Iris","Compact"],["Din ce țară provine trupa ABBA?","Suedia","Norvegia","Danemarca"],["Câte corzi are, de obicei, o chitară bas?","4","6","8"],["La ce instrument a devenit celebru Gheorghe Zamfir?","Nai","Vioară","Țambal"],["Cine cântă „Shape of You”?","Ed Sheeran","Justin Bieber","Harry Styles"]],
+ "ANIMALE":[["Care este cel mai mare animal de pe Pământ?","Balena albastră","Elefantul","Cașalotul"],["Care este cel mai înalt animal terestru?","Girafa","Elefantul","Cămila"],["Care este cel mai rapid animal terestru?","Ghepardul","Leul","Antilopa"],["Câte picioare are un păianjen?","8","6","10"],["Câte picioare are o insectă?","6","8","4"],["Care mamifer poate zbura cu adevărat?","Liliacul","Veverița","Struțul"],["Care este cea mai mare pasăre în viață?","Struțul","Vulturul","Albatrosul"],["Ce animal face miere?","Albina","Viespea","Furnica"],["Cum se numește puiul calului?","Mânz","Vițel","Ied"],["Cum se numește puiul caprei?","Ied","Miel","Purcel"],["Cum se numește puiul oii?","Miel","Ied","Vițel"],["Ce animal este „regele junglei”?","Leul","Tigrul","Ursul"],["Din ce se hrănește mai ales un panda uriaș?","Bambus","Pește","Carne"],["Câte inimi are o caracatiță?","3","1","2"],["Ce animal își schimbă culoarea?","Cameleonul","Broasca țestoasă","Ariciul"],["Unde trăiesc pinguinii în sălbăticie, mai ales?","Emisfera sudică","Polul Nord","Sahara"],["Ce animal are trompă?","Elefantul","Rinocerul","Hipopotamul"],["Care dintre acestea este un mamifer?","Delfinul","Rechinul","Tonul"],["În ce se transformă o omidă?","Fluture","Albină","Libelulă"],["Ce animal doarme iarna în bârlog?","Ursul","Lupul","Cerbul"]],
+ "BUCĂTĂRIE":[["Din ce se face mămăliga?","Mălai","Făină albă","Orez"],["Ce legumă este de bază în salata de vinete?","Vânăta","Cartoful","Mazărea"],["Din ce țară provine pizza?","Italia","Grecia","Spania"],["Din ce țară provine sushi?","Japonia","China","Thailanda"],["Din ce țară provine paella?","Spania","Mexic","Portugalia"],["Ce fruct se folosește la guacamole?","Avocado","Mango","Kiwi"],["Din ce se face vinul?","Struguri","Mere","Orz"],["Din ce fruct se face, tradițional, țuica?","Prune","Cireșe","Struguri"],["Ce legumă se pune de obicei la murat pentru iarnă?","Castravetele","Salata","Spanacul"],["În ce se învelesc sarmalele, de obicei?","Varză sau viță","Salată","Spanac"],["Ce se folosește la maioneză?","Gălbenuș și ulei","Lapte și făină","Albuș și zahăr"],["Din ce se face brânza?","Lapte","Ouă","Făină"],["Ce ingredient face aluatul de pâine să crească?","Drojdia","Sarea","Uleiul"],["Ce fel de mâncare e „ciorba de burtă”?","Supă acrișoară","Desert","Friptură"],["Ce desert se face din brânză și are smântână?","Papanași","Baclava","Gogoșari"],["Ce se mănâncă tradițional de Paște în România?","Cozonac și ouă","Sushi","Clătite"],["Din ce cereală se face, clasic, pâinea neagră?","Secară","Orez","Porumb"],["Care este ingredientul de bază din humus?","Năut","Fasole","Linte"],["Ce băutură se face din boabe prăjite de arbore?","Cafeaua","Ceaiul","Socata"],["Din ce floare se face socata?","Soc","Tei","Salcâm"]]
 };
-Object.assign(SETS,{
- "FOTBAL":[["Câți jucători are o echipă de fotbal pe teren?","11","10","12"],["Cât durează un meci, fără prelungiri?","90 de minute","80 de minute","100 de minute"],["Cine a câștigat Campionatul Mondial din 2022?","Argentina","Franța","Brazilia"],["De la câți metri se bate penalty-ul?","11","9","13"],["Ce fotbalist român e supranumit „Regele”?","Gheorghe Hagi","Adrian Mutu","Gheorghe Popescu"]],
- "MAȘINI":[["În ce oraș se află uzina Dacia?","Mioveni","Craiova","Brașov"],["Ce marcă are patru inele în siglă?","Audi","BMW","Opel"],["În ce oraș are sediul BMW?","München","Stuttgart","Berlin"],["În ce localitate italiană are sediul Ferrari?","Maranello","Monza","Torino"],["Ce firmă produce Model 3?","Tesla","Volvo","Toyota"]],
- "MUZICĂ":[["Câte corzi are o chitară clasică?","6","4","7"],["Câte corzi are o vioară?","4","5","6"],["Cine a fost solistul trupei Queen?","Freddie Mercury","David Bowie","Elton John"],["Din ce oraș provin The Beatles?","Liverpool","Londra","Manchester"],["Câte clape are un pian standard?","88","76","96"]]
-});
-// Întrebarea „imposibilă” de la finalul fiecărui set
+// Întrebările „imposibile” (ultima din fiecare set)
 const HARD={
- "GEOGRAFIE":["Care este capitala Noii Zeelande?","Wellington","Auckland","Christchurch"],
- "ISTORIE":["În ce an a avut loc bătălia de la Posada?","1330","1395","1475"],
- "ȘTIINȚĂ":["Ce element are numărul atomic 26?","Fierul","Cuprul","Zincul"],
- "ROMÂNIA":["În ce an a fost inaugurată Coloana Infinitului?","1938","1928","1948"],
- "DIVERSE":["Ce număr este D în cifre romane?","500","100","1000"],
- "FOTBAL":["Cine a apărat 4 penalty-uri în finala de la Sevilla, 1986?","Helmuth Duckadam","Silviu Lung","Dumitru Stîngaciu"],
- "MAȘINI":["În ce an și-a brevetat Karl Benz automobilul?","1886","1896","1908"],
- "MUZICĂ":["În ce an s-a născut George Enescu?","1881","1871","1895"]
+ "GEOGRAFIE":[["Care este capitala Noii Zeelande?","Wellington","Auckland","Christchurch"],["Care este capitala Mongoliei?","Ulan Bator","Astana","Tașkent"],["Care este capitala Kazahstanului?","Astana","Almatî","Bișkek"],["Care este capitala Nigeriei?","Abuja","Lagos","Accra"],["Care este cel mai adânc lac din lume?","Baikal","Tanganyika","Superior"]],
+ "ISTORIE":[["În ce an a avut loc bătălia de la Posada?","1330","1395","1475"],["În ce an a căzut Constantinopolul?","1453","1402","1492"],["În ce an a avut loc bătălia de la Vaslui?","1475","1462","1497"],["În ce an și-a proclamat România independența?","1877","1866","1881"],["Ce împărat roman a cucerit Dacia?","Traian","Hadrian","Augustus"]],
+ "ȘTIINȚĂ":[["Ce element are numărul atomic 26?","Fierul","Cuprul","Zincul"],["Care este cel mai dur mineral natural?","Diamantul","Cuarțul","Topazul"],["Care este simbolul chimic al potasiului?","K","P","Po"],["Care este simbolul chimic al sodiului?","Na","So","Sd"],["Ce savant a descoperit penicilina?","Alexander Fleming","Louis Pasteur","Robert Koch"]],
+ "ROMÂNIA":[["În ce an a fost inaugurată Coloana Infinitului?","1938","1928","1948"],["Cine a scris versurile imnului „Deșteaptă-te, române!”?","Andrei Mureșanu","Vasile Alecsandri","George Coșbuc"],["Ce român a fost primul în spațiu?","Dumitru Prunariu","Aurel Vlaicu","Henri Coandă"],["La ce olimpiadă a luat Nadia primul 10?","Montreal 1976","Moscova 1980","München 1972"],["Ce român a primit Nobelul pentru medicină în 1974?","George Emil Palade","Victor Babeș","Ana Aslan"]],
+ "DIVERSE":[["Ce număr este D în cifre romane?","500","100","1000"],["Care este cel mai mic număr prim?","2","1","3"],["Cât este rădăcina pătrată din 289?","17","13","19"],["Câți biți are un octet?","8","4","16"],["Cât face 15 x 15?","225","215","255"]],
+ "FOTBAL":[["Cine a apărat 4 penalty-uri la Sevilla în 1986?","Helmuth Duckadam","Silviu Lung","Dumitru Stîngaciu"],["Ce țară a găzduit primul Mondial, în 1930?","Uruguay","Italia","Brazilia"],["Câte Mondiale a câștigat Brazilia?","5","4","6"],["Până în ce fază a ajuns România la CM 1994?","Sferturi","Semifinale","Optimi"],["Pe cine a învins Steaua în finala din 1986?","FC Barcelona","AC Milan","Real Madrid"]],
+ "MAȘINI":[["În ce an și-a brevetat Karl Benz automobilul?","1886","1896","1908"],["Ce model Ford a popularizat linia de asamblare?","Model T","Model A","Fiesta"],["Pe ce model Renault s-a bazat Dacia 1300?","Renault 12","Renault 8","Renault 18"],["În ce oraș are sediul Volkswagen?","Wolfsburg","Ingolstadt","Stuttgart"],["Ce grup auto deține marca Dacia?","Renault","Volkswagen","Stellantis"]],
+ "MUZICĂ":[["În ce an s-a născut George Enescu?","1881","1871","1895"],["Câte simfonii numerotate a compus Beethoven?","9","7","12"],["Cine a compus opera „Aida”?","Verdi","Puccini","Rossini"],["Cine a compus „Balada” pentru vioară și pian?","Ciprian Porumbescu","Grigoraș Dinicu","Anton Pann"],["Ce trupă a lansat albumul „The Wall”?","Pink Floyd","Led Zeppelin","The Who"]],
+ "ANIMALE":[["Care mamifer depune ouă?","Ornitorincul","Delfinul","Cangurul"],["Ce culoare are pielea ursului polar?","Neagră","Albă","Roz"],["Care este cel mai mare pește din lume?","Rechinul-balenă","Rechinul alb","Somnul"],["Cum se numește puiul porcului?","Purcel","Mânz","Ied"],["Câte compartimente are stomacul unei vaci?","4","2","3"]],
+ "BUCĂTĂRIE":[["Ce condiment se obține din stigmate de Crocus?","Șofranul","Turmericul","Boiaua"],["Din ce țară provine brânza feta?","Grecia","Bulgaria","Turcia"],["Ce brânză se pune clasic în tiramisu?","Mascarpone","Ricotta","Parmezan"],["Ce este balmoșul ciobănesc?","Mămăligă cu lactate","Ciorbă de oaie","Cârnat afumat"],["Din ce se face wasabi-ul adevărat?","Dintr-o plantă","Dintr-o algă","Dintr-o ciupercă"]]
 };
+// ce s-a pus deja nu se repetă până nu se termină categoria (ținut minte și după repornire)
+let used=new Set();
+try{used=new Set(JSON.parse(localStorage.getItem('quizUsed')||'[]'))}catch(e){}
+function take(pool,n){
+ let fresh=pool.filter(q=>!used.has(q[0]));
+ if(fresh.length<n){pool.forEach(q=>used.delete(q[0]));fresh=pool}
+ const out=shuffle(fresh).slice(0,n);out.forEach(q=>used.add(q[0]));
+ try{localStorage.setItem('quizUsed',JSON.stringify([...used]))}catch(e){}
+ return out;
+}
 const RANKS=[[500,"GENIU"],[300,"PROFESOR"],[150,"OLIMPIC"],[50,"STUDENT"],[0,"BOBOC"]];
 const ASK_TIME=20, REVEAL_TIME=7;
 const $=id=>document.getElementById(id);
@@ -234,7 +246,7 @@ function addGoal(n){
 }
 function startSet(c){
  cat=c;setNo++;
- list=[...shuffle(SETS[c]).slice(0,4),HARD[c]];idx=0;
+ list=[...take(SETS[c],4),...take(HARD[c],1)];idx=0;
  players.forEach(p=>p.ok=0);next();
 }
 function startVote(){
@@ -290,22 +302,59 @@ function reveal(){
  else if(wrong>winners.length)say(`Era ${good}. ${pickOne(TEASE)}`);
  else say(winners.length?`Corect: ${good}. Bravo, ${winners.slice(0,2).join(' și ')}!`:`Corect era: ${good}.`);
  idx++;board(winners);addGoal(winners.length);save();
+ setTimeout(answerChat,4500);
 }
 
 // ---- Evenimente din LIVE. La pasul 3 le trimite conectorul TikTok. ----
+// ---- Replici scrise: [ce caută în mesaj (fără diacritice), răspunsuri] ----
+const REPLIES=[
+ [/\b(banc|bancul|bancuri|gluma|glume)\b/,[
+  "De ce e bufnița deșteaptă? Că învață toată noaptea și ziua o doarme.",
+  "Elevul: pot fi pedepsit pentru ce n-am făcut? Profa: sigur că nu. Elevul: bine, că nu mi-am făcut tema.",
+  "Am întrebat un vecin cât fac șapte ori opt. Zice: depinde cine întreabă.",
+  "L-am rugat pe unul să spună ceva despre Dunăre. A zis: curge. Și s-a așezat mândru."]],
+ [/de unde (esti|vii)|unde (stai|locuiesti)/,["{u}, din scorbura de lângă fântână, a treia pe stânga.","Din sat, {u}. Unde se știe tot înainte să se întâmple."]],
+ [/cati ani|ce varsta/,["{u}, destui cât să țin minte întrebările. Restul le-am uitat.","Ani? La bufnițe se numără în nopți nedormite."]],
+ [/esti (bot|robot|om|real|adevarat|ai)\b|cine te.a facut/,["{u}, sunt un personaj animat, cu voce de calculator. Dar întrebările sunt pe bune!"]],
+ [/cine (esti|e bufnita)|cum te (cheama|numesti)/,["{u}, sunt Nea Bufniță, staroste peste întrebări."]],
+ [/ce (mai )?faci|ce zici|cum (esti|mai esti)/,["Bine, {u}! Stau pe băț și vă număr greșelile.","Ca la șezătoare, {u}: cu urechea la voi."]],
+ [/cum (se )?(joaca|joc)|ce (fac|scriu|trebuie)/,["{u}, scrii A, B sau C în chat cât merge timpul. Atât!"]],
+ [/clasament|punct|voievod|locul/,["{u}, fiecare răspuns bun face zece stele. Primii trei stau sus!"]],
+ [/greu|imposibil|nu stiu|habar/,["{u}, greu? Abia m-am încălzit!","Nu te lăsa, {u}. Din trei variante, una tot nimerești."]],
+ [/usor|simplu|fraier|prostii/,["Ușor, {u}? Stai să vină imposibila.","Aha, {u}. Te țin minte la următoarea."]],
+ [/bravo|super|tare|frumos|imi place|fain/,["Mulțumesc, {u}! Mi s-au umflat penele.","{u}, vorbă bună. Poftim un loc lângă sobă."]],
+ [/craciun|sarbatori|colind/,["Sărbători cu bine, {u}! Și cu sarmale multe.","{u}, la mine se colindă până se termină cozonacul."]],
+ [/la multi ani|an(ul)? nou|revelion/,["La mulți ani, {u}! Sănătate și răspunsuri corecte."]],
+ [/mananci|mancare|sarmale|cozonac/,["{u}, eu zic sarmale. Doctorul bufnițelor zice șoareci. Câștigă sarmalele."]],
+ [/\b(pa|la revedere|noapte buna|plec)\b/,["Drum bun, {u}! Las lampa aprinsă.","Pa, {u}! Banca ta te așteaptă."]],
+ [/^(salut|sal|buna|hei|hey|servus|noroc|ceau|buna seara)\b/,["Noroc, {u}! Ia loc pe bancă.","Bine te-am găsit, {u}! Trage-ți un scaun.","Servus, {u}! Ai venit la țanc."]],
+ [/\bbufnit|\bmosule|\bnea\b/,["Aici sunt, {u}! Dar acum ne țin întrebările ocupați.","Te-am auzit, {u}. Ochii mari, urechi și mai mari."]]
+];
+const plain=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const lastUsed=new Map();
+function replyFor(user,text){
+ const l=plain(text),i=REPLIES.findIndex(r=>r[0].test(l));
+ if(i<0)return null;
+ const pool=REPLIES[i][1];
+ let n=Math.random()*pool.length|0;if(pool.length>1&&n===lastUsed.get(i))n=(n+1)%pool.length;
+ lastUsed.set(i,n);return pool[n].replace('{u}',user);
+}
+let pending=null;
+// după ce anunță răspunsul corect, răspunde la un mesaj din chat (cel mult unul pe întrebare)
+function answerChat(){
+ if(!pending||phase!=='reveal'||Date.now()-lastReply<8000)return;
+ const r=pending;pending=null;lastReply=Date.now();
+ left=Math.max(left,Math.ceil((1200+r.length*65)/1000));say(r);
+}
 const greeted=new Set();let lastReply=0;
 const Live={
  chat(user,text,isSim){
   const t=String(text).trim(),m=t.toUpperCase().match(/^([ABC])[.!)]*$/),v=t.match(/^([1-4])[.!)]*$/);
   if(m&&phase==='ask'&&!answers.has(user)){player(user,isSim);answers.set(user,'ABC'.indexOf(m[1]));board();return}
   if(v&&phase==='vote'&&!votes.has(user)){votes.set(user,v[1]-1);[...$('opts').children].forEach((el,i)=>el.lastElementChild.textContent=[...votes.values()].filter(x=>x===i).length);return}
-  // replici simple; răspunsurile libere cu AI vin la pasul 4
-  if(Date.now()-lastReply<8000||phase!=='reveal')return;
-  const l=t.toLowerCase();let r;
-  if(/^(salut|bun[aă]|hei|servus|noroc)/.test(l))r=`Noroc, ${user}! Ia loc pe bancă.`;
-  else if(/cine e[sș]ti/.test(l))r=`${user}, sunt Nea Bufniță, staroste peste întrebări.`;
-  else if(/greu|imposibil/.test(l))r=`${user}, greu? Abia m-am încălzit!`;
-  if(r){lastReply=Date.now();say(r)}
+  // replici scrise: se spun între întrebări, ca să nu acopere întrebarea
+  const r=replyFor(user,t);
+  if(r&&!pending){pending=r;if(phase==='reveal')setTimeout(answerChat,4500)}
  },
  join(user){if(!greeted.has(user)&&phase==='reveal'&&Date.now()-lastReply>15000){greeted.add(user);lastReply=Date.now();say(`Bine ai venit, ${user}!`)}},
  gift(user,gift,diamonds,isSim){
