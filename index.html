@@ -8,7 +8,8 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Segoe UI",system-ui,sans-serif}
 #stage{position:absolute;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;color:#fff;background:#0d1b3a;font-family:Georgia,"Times New Roman",serif}
-#stage>svg{position:absolute}
+#stage>svg,#safe>svg{position:absolute}
+#safe{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
 .card{position:absolute;left:30px;width:1020px}
 #ai{position:absolute;top:188px;width:100%;text-align:center;font:30px "Segoe UI",sans-serif;text-shadow:0 2px 4px #000}
 #q{top:232px;height:306px;background:#fff6e2;color:#2a1d12;padding:18px 26px;border:7px solid #b8742c;border-radius:30px;box-shadow:0 10px 24px #0008,inset 0 0 0 3px #f3d79b}
@@ -34,6 +35,18 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Se
 #say.on{opacity:1}
 #owl{left:320px;top:1335px;width:450px;height:530px;animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-10px)}}
+#head,#wl,#wr{transform-box:view-box}
+#head{transform-origin:240px 290px;animation:head 7s ease-in-out infinite}
+@keyframes head{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}45%{transform:rotate(0) translateY(5px)}65%{transform:rotate(6deg)}85%{transform:rotate(1deg)}}
+#pup{animation:look 9s infinite}@keyframes look{0%,30%,100%{transform:translate(0,0)}35%,48%{transform:translate(-13px,3px)}55%,70%{transform:translate(12px,-4px)}78%{transform:translate(0,0)}}
+#wl{transform-origin:145px 290px;animation:wl 2.6s ease-in-out infinite}#wr{transform-origin:335px 290px;animation:wr 2.6s ease-in-out infinite}
+@keyframes wl{50%{transform:rotate(9deg)}}@keyframes wr{50%{transform:rotate(-9deg)}}
+.talk #wl{animation:wlt 1.3s ease-in-out infinite}.talk #wr{animation:wrt 1.7s ease-in-out infinite}
+@keyframes wlt{35%{transform:rotate(52deg)}65%{transform:rotate(20deg)}}@keyframes wrt{50%{transform:rotate(-26deg)}}
+#owl.wave #wr{animation:wave .45s ease-in-out infinite alternate}@keyframes wave{from{transform:rotate(-70deg)}to{transform:rotate(-125deg)}}
+#owl.flap #wl{animation:fl .2s ease-in-out infinite alternate}#owl.flap #wr{animation:fr .2s ease-in-out infinite alternate}
+@keyframes fl{to{transform:rotate(75deg)}}@keyframes fr{to{transform:rotate(-75deg)}}
+#owl.hop{animation:hop .55s ease-out 2}@keyframes hop{40%{transform:translateY(-55px)}}
 .lid{transform-origin:center;transform-box:fill-box;transform:scaleY(0);animation:blink 4.5s infinite}
 @keyframes blink{0%,94%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
 .talk #low{animation:beak .22s infinite alternate}@keyframes beak{to{transform:translateY(16px)}}
@@ -53,6 +66,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Se
 <body>
 <div id="stage">
  <svg id="bg" width="1080" height="1920"></svg>
+ <div id="safe">
  <div id="ai">Personaj animat · voce sintetică</div>
  <div id="q" class="card"><div id="meta"><span id="cat"></span><span id="timer"></span></div><div id="text"></div><div id="opts"></div><div id="bar"><div id="fill"></div></div></div>
  <div class="sign" style="left:28px;top:562px;width:250px;height:165px;font-size:27px;line-height:1.2;padding-top:4px"><span style="font-size:28px;color:#ffd978">CUM JOCI</span><br>scrie A, B sau C<br>corect = 10 ⭐<br>5 din 5 = +50 ⭐</div>
@@ -71,19 +85,23 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Se
    <path d="M133 385q107 25 214 0l4 34q-111 27-222 0z" fill="#a9261d"/>
   </g>
   <path d="M224 290v80m32-80v80" stroke="#c0392b" stroke-width="10" stroke-dasharray="8 7"/>
-  <path d="M130 285q-75 60-35 150q50-30 60-110zM350 285q75 60 35 150q-50-30-60-110z" fill="#8a5a36" stroke="#3a2414" stroke-width="5"/>
+  <path id="wl" d="M130 285q-75 60-35 150q50-30 60-110z" fill="#8a5a36" stroke="#3a2414" stroke-width="5"/>
+  <path id="wr" d="M350 285q75 60 35 150q-50-30-60-110z" fill="#8a5a36" stroke="#3a2414" stroke-width="5"/>
+  <g id="head">
   <path d="M100 90l15 100 85-55zM380 90l-15 100-85-55z" fill="#8a5a36" stroke="#3a2414" stroke-width="5"/>
   <ellipse cx="240" cy="190" rx="150" ry="115" fill="#9c6a42" stroke="#3a2414" stroke-width="6"/>
   <g fill="#fff8ea"><circle cx="178" cy="188" r="56"/><circle cx="302" cy="188" r="56"/></g>
-  <g fill="#1d130c"><circle cx="186" cy="192" r="24"/><circle cx="294" cy="192" r="24"/></g>
-  <g fill="#fff"><circle cx="195" cy="183" r="8"/><circle cx="303" cy="183" r="8"/></g>
+  <g id="pup"><g fill="#1d130c"><circle cx="186" cy="192" r="24"/><circle cx="294" cy="192" r="24"/></g>
+  <g fill="#fff"><circle cx="195" cy="183" r="8"/><circle cx="303" cy="183" r="8"/></g></g>
   <g fill="#8a5a36"><circle class="lid" cx="178" cy="188" r="54"/><circle class="lid" cx="302" cy="188" r="54"/></g>
   <path d="M120 135l95 20M360 135l-95 20" stroke="#e9e2d4" stroke-width="18" stroke-linecap="round"/>
   <path id="low" d="M220 248h40l-20 30z" fill="#c97a1e"/><path d="M210 222h60l-30 44z" fill="#f4a62a" stroke="#3a2414" stroke-width="4"/>
   <path d="M135 128Q125 0 250 5Q365 0 345 128Q240 98 135 128z" fill="#1c1a1d"/>
   <path d="M160 105q8-14 18 0m12-30q8-14 18 0m22 22q8-14 18 0m12-45q8-14 18 0m22 45q8-14 18 0m-150-58q8-14 18 0m45-22q8-14 18 0" stroke="#4b474e" stroke-width="7" fill="none"/>
+  </g>
   <path d="M405 300v245" stroke="#6b4320" stroke-width="16" stroke-linecap="round"/>
  </svg>
+ </div>
  <svg id="snow" width="1080" height="1920" style="left:0;top:0;pointer-events:none"></svg>
 </div>
 <div id="panel" hidden>
@@ -138,67 +156,114 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 
 let players=new Map();
 try{players=new Map(JSON.parse(localStorage.getItem('quizPlayers')||'[]'))}catch(e){}
-const gifters=new Map();const GOAL=300;
-const save=()=>{try{localStorage.setItem('quizPlayers',JSON.stringify([...players].filter(([,p])=>!p.sim)))}catch(e){}};
-function player(name,sim){ if(!players.has(name))players.set(name,{pts:0,streak:0,sim});return players.get(name) }
+let gifters=new Map();const GOAL=300;
+try{gifters=new Map(JSON.parse(localStorage.getItem('quizGifters')||'[]'))}catch(e){}
+players.forEach(p=>delete p.seen);
+const save=()=>{try{
+ localStorage.setItem('quizPlayers',JSON.stringify([...players].filter(([,p])=>!p.sim&&(p.pts||p.tier))));
+ localStorage.setItem('quizGifters',JSON.stringify([...gifters].filter(([n])=>!players.get(n)?.sim)));
+}catch(e){}};
+function player(name,sim){ if(!players.has(name))players.set(name,{pts:0,streak:0,sim});const p=players.get(name);p.seen=Date.now();return p }
 
 let setNo=0,votes=new Map(),choices=[],goal=0,cat,list=[],idx=0,answers=new Map(),phase='',left=0,correct=0,paused=false,sim=false,voice=false;
 
 let bridge=null,sayId=0;const player_={a:null};
-function playVoice(d){
- if(!voice||d.id!==sayId)return;
- const a=player_.a=new Audio('data:audio/mpeg;base64,'+d.data);
- a.onplay=()=>{clearTimeout(say.a);$('owl').classList.add('talk')};
- a.onended=a.onpause=()=>$('owl').classList.remove('talk');
- a.play().catch(()=>toast('🔇 Dă click pe pagină pentru sunet'));
+const L={
+ vote:['Scrieți în chat din ce domeniu vreți: ','Voi alegeți acum! Scrieți numărul în chat: ','Ce urmează? Puneți un număr în chat: ','Hai la vot, oameni buni: ','Din ce să vă mai întreb? '],
+ ask:['Scrieți în chat A, B sau C.','A, B sau C? Dați-i în chat!','Atenție la întrebare!','Ia să vă văd: A, B sau C?','Puneți mintea la contribuție!','Următoarea, fiți pe fază!','Gândiți, apoi scrieți litera.'],
+ hard:['Atenție, vine imposibila!','Țineți-vă bine, asta e grea!','Aici se vede cine e deștept!','Imposibila! Cine îndrăznește?'],
+ right:['Corect era: {a}.','Răspunsul e {a}.','Era {a}, oameni buni.','Și răspunsul bun: {a}.','Gata, era {a}.'],
+ who:['{v} răspuns corect: {n}.','Au nimerit-o: {n}.','Bravo vouă: {n}!','Jos pălăria pentru {n}!','Stele pentru {n}!'],
+ tease:['Măi, măi… la școală ați fost?','Ați dat cu banul, așa-i?','Lasă, că la următoarea vă scoateți!','Bunica știa asta cu ochii închiși!','Asta v-a cam încurcat!','Nu-i nimic, mai avem întrebări.'],
+ gift1:['Sărut mâna, {u}, pentru {g}!','Mulțumesc frumos, {u}, pentru {g}!','Bogdaproste, {u}! {g} e la mine.','{u}, ce gest frumos! Mersi pentru {g}.'],
+ gift2:['Ia uite la {u}! Mulțumim pentru {g}!','{u} ne-a trimis {g}! Aplauze!','Ce om de treabă, {u}! Mersi de {g}.','Se vede omul gospodar: {u}, cu {g}!'],
+ gift3:['BOIER MARE! {u} a trimis {g}! Trăiască!','Sună clopotele! {u} cu {g}!','Să trăiești, {u}! {g}, așa ceva!','Toată lumea în picioare pentru {u} și {g}!'],
+ hello:['Bine {v} venit, {n}!','Ia uite cine a venit: {n}!','Salutare, {n}! Loc pe bancă este.','Noroc, {n}! Tocmai curg întrebările.','Servus, {n}! Șezătoarea e în toi.'],
+ champ:['Plecăciune în fața campionului: {n}!','Campionul rundei e {n}! Bravo!','{n} i-a întrecut pe toți. Respect!'],
+ tree:['Am aprins bradul! Bravo, sat întreg!','Gata, bradul luminează! Mulțumesc tuturor!'],
+ follow:['{u} s-a mutat în sat! Bine ai venit!','Încă un vecin nou: {u}!','{u}, acum ești de-al casei!'],
+ tip1:['Dați tap tap pe ecran dacă vă place șezătoarea!','Vă place? Un tap tap pe ecran!','Tap tap, să știu că sunteți treji!'],
+ tip2:['Cum se joacă: scrieți A, B sau C în chat. Fiecare răspuns bun face zece stele.','Pentru cei noi: litera în chat, A, B sau C, și luați zece stele dacă e bună.'],
+ tip3:['După fiecare cinci întrebări alegeți voi domeniul, cu unu, doi, trei sau patru.','Aveți puțintică răbdare: după cinci întrebări votați voi ce urmează.'],
+ tip4:['Cine nimerește toate cele cinci întrebări dintr-un set primește cincizeci de stele în plus.','Cinci din cinci înseamnă cincizeci de stele bonus. Cine poate?'],
+ tip5:['Dați follow, ca să mă găsiți și data viitoare!','Un follow și ne revedem la șezătoare.']
+};
+const bags={};
+function line(k,v={}){
+ let b=bags[k];
+ if(!b||!b.left.length){b=bags[k]={last:b?.last,left:shuffle(L[k])};if(b.left.length>1&&b.left[b.left.length-1]===b.last)b.left.reverse()}
+ b.last=b.left.pop();return b.last.replace(/\{(\w)\}/g,(m,x)=>v[x]??m);
 }
-function say(t){
- $('say').textContent=t;$('say').classList.add('on');$('owl').classList.add('talk');
- clearTimeout(say.a);clearTimeout(say.b);
- const ms=Math.min(6000,1200+t.length*55);
- say.a=setTimeout(()=>$('owl').classList.remove('talk'),ms*.8);
- say.b=setTimeout(()=>$('say').classList.remove('on'),ms);
+let speechQ=[],cur=null,sayTimer=0,noAudio=false;
+function playVoice(d){
+ if(!voice)return;noAudio=false;
+ if(!cur||d.id!==cur.id)return;
+ const id=d.id,a=player_.a=new Audio('data:audio/mpeg;base64,'+d.data);
+ a.onplay=()=>{clearTimeout(sayTimer);sayTimer=setTimeout(()=>finish(id),30000);$('owl').classList.add('talk')};
+ a.onended=()=>finish(id);
+ a.play().catch(()=>{toast('🔇 Dă click pe pagină pentru sunet');clearTimeout(sayTimer);sayTimer=setTimeout(()=>finish(id),cur.ms)});
+}
+// o.prio: trece în față (cadouri); o.q: întrebarea sau votul, cronometrul pornește după ce e citit
+function say(t,o={}){
+ const it={t,...o};
+ if(!cur)return speak(it);
+ if(it.prio){const i=speechQ.findIndex(x=>!x.prio);speechQ.splice(i<0?speechQ.length:i,0,it)}else speechQ.push(it);
+ while(speechQ.length>6){const i=speechQ.findIndex(x=>!x.q);speechQ.splice(i<0?0:i,1)}
+}
+function speak(it){
+ cur=it;const id=it.id=++sayId,t=it.t;it.ms=Math.min(12000,900+t.length*62);
+ $('say').textContent=t;$('say').classList.add('on');
+ clearTimeout(sayTimer);
  if(voice&&bridge&&bridge.readyState===1){
-  // vocea vine de la programul de pe PC
-  if(player_.a)player_.a.pause();
-  bridge.send(JSON.stringify({type:'say',id:++sayId,text:t}));
- } else if(voice&&window.speechSynthesis){
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(t);u.lang='ro-RO';
-  const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ro'));
-  if(v){u.voice=v;speechSynthesis.speak(u)} // fără voce românească tăcem, nu citim cu accent englez
+  // vocea vine de la programul de pe PC; dacă nu vine în 8 secunde, mergem mai departe
+  bridge.send(JSON.stringify({type:'say',id,text:t}));sayTimer=setTimeout(()=>{noAudio=true;finish(id)},noAudio?it.ms:6000+it.ms);
+ } else {
+  $('owl').classList.add('talk');sayTimer=setTimeout(()=>finish(id),it.ms);
+  const v=voice&&window.speechSynthesis&&speechSynthesis.getVoices().find(v=>v.lang.startsWith('ro'));
+  if(v){const u=new SpeechSynthesisUtterance(t);u.lang='ro-RO';u.voice=v;u.onend=()=>finish(id);clearTimeout(sayTimer);sayTimer=setTimeout(()=>finish(id),it.ms+6000);speechSynthesis.speak(u)}
  }
 }
+function finish(id){
+ if(!cur||cur.id!==id)return;
+ cur=null;clearTimeout(sayTimer);$('owl').classList.remove('talk');
+ if(speechQ.length)speak(speechQ.shift());else $('say').classList.remove('on');
+}
+// din când în când face câte un gest
+setInterval(()=>{const c=['wave','flap','hop'][Math.random()*3|0],o=$('owl');if(o.classList.contains('dance'))return;o.classList.add(c);setTimeout(()=>o.classList.remove(c),c==='hop'?1100:1800)},5500);
+let lastTip=Date.now(),tipNo=0;
+const spoken=n=>n.replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim().slice(0,20)||'un prieten';
+const listNames=a=>a.length>1?a.slice(0,-1).join(', ')+' și '+a[a.length-1]:a[0];
 function toast(t){$('toast').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',3000)}
 
 // Decor desenat din cod
 (function(){
- let h='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1536"/><stop offset="1" stop-color="#34507f"/></linearGradient></defs><rect width="1080" height="620" fill="url(#sky)"/>';
+ let h='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1536"/><stop offset="1" stop-color="#34507f"/></linearGradient></defs><rect x="-240" y="-200" width="1560" height="820" fill="url(#sky)"/>';
  for(let i=0;i<80;i++)h+=`<circle class="bulb" style="animation-delay:${i%9/6}s" cx="${i*137%1080}" cy="${i*71%520}" r="${1+i%3}" fill="#fff"/>`;
  h+='<circle cx="945" cy="120" r="52" fill="#fff3c4"/><circle cx="968" cy="104" r="45" fill="#0f1b3f"/>';
  // peretele de lemn, acoperiș cu zăpadă și scoarța
- h+='<rect y="545" width="1080" height="725" fill="#5b3218"/>';
- for(let x=0;x<1080;x+=60)h+=`<path d="M${x} 545v725" stroke="#3f210e" stroke-width="5"/>`;
+ h+='<rect x="-240" y="545" width="1560" height="725" fill="#5b3218"/>';
+ for(let x=-240;x<1320;x+=60)h+=`<path d="M${x} 545v725" stroke="#3f210e" stroke-width="5"/>`;
  h+='<rect x="300" y="560" width="480" height="165" fill="#9d1f1b" stroke="#e7b64b" stroke-width="8"/>';
  for(let x=335;x<760;x+=52)for(let y=592;y<710;y+=45)h+=`<path d="M${x} ${y-18}l18 18-18 18-18-18z" fill="${(x+y)%2?'#f1d58a':'#2f6b4f'}"/><path d="M${x} ${y-7}l7 7-7 7-7-7z" fill="#fff4d6"/>`;
- h+='<path d="M0 548'+' q45 34 90 0'.repeat(12)+'v-14H0z" fill="#f4f8ff"/>';
+ h+='<path d="M-270 548'+' q45 34 90 0'.repeat(18)+'v-14H-270z" fill="#f4f8ff"/>';
  // ghirlanda
- h+='<path d="M0 553'+' q108 44 216 0'.repeat(5)+'" fill="none" stroke="#1f4d2e" stroke-width="9"/>';
+ h+='<path d="M-216 553'+' q108 44 216 0'.repeat(7)+'" fill="none" stroke="#1f4d2e" stroke-width="9"/>';
  const C=['#ff4d4d','#ffd23f','#4dd2ff','#5ee06a','#ff7bd5'];
  for(let i=0;i<40;i++){const x=i*27+13,t=(x%216)/216,y=553+88*t*(1-t)+8;h+=`<circle class="bulb" style="animation-delay:${i%5/4}s" cx="${x}" cy="${y}" r="8" fill="${C[i%5]}"/>`}
  // băncile
- for(const y of [950,1085,1220])h+=`<rect y="${y}" width="1080" height="44" fill="#8a5128"/><rect y="${y}" width="1080" height="8" fill="#f4f8ff" opacity=".85"/><rect y="${y+44}" width="1080" height="10" fill="#2e1808"/>`;
+ for(const y of [950,1085,1220])h+=`<rect x="-240" y="${y}" width="1560" height="44" fill="#8a5128"/><rect x="-240" y="${y}" width="1560" height="8" fill="#f4f8ff" opacity=".85"/><rect x="-240" y="${y+44}" width="1560" height="10" fill="#2e1808"/>`;
  // curtea cu zăpadă
- h+='<path d="M0 1275q270-40 540 0t540 0v645H0z" fill="#eaf2fc"/><ellipse cx="540" cy="1850" rx="330" ry="55" fill="#d3e1f2"/>';
+ h+='<path d="M-240 1275H0q270-40 540 0t540 0h240v1200H-240z" fill="#eaf2fc"/><ellipse cx="540" cy="1850" rx="330" ry="55" fill="#d3e1f2"/>';
  for(let i=0;i<9;i++)h+=`<path d="M${i*167%1000} ${1420+i*53}q40 14 80 0" stroke="#c4d6ec" stroke-width="7" fill="none"/>`;
  // gard, felinar, brad
- for(let x=0;x<320;x+=55)h+=`<path d="M${x+10} 1660v-110l16-18 16 18v110z" fill="#7b481f"/><circle cx="${x+26}" cy="1533" r="14" fill="#fff"/>`;
- h+='<rect y="1575" width="330" height="16" fill="#5b3218"/><rect x="62" y="1500" width="20" height="300" fill="#4d2a10"/><circle cx="72" cy="1488" r="55" fill="#ffd978" opacity=".3"/><rect x="50" y="1462" width="44" height="52" rx="8" fill="#ffd978" stroke="#4d2a10" stroke-width="8"/>';
+ for(let x=-220;x<320;x+=55)h+=`<path d="M${x+10} 1660v-110l16-18 16 18v110z" fill="#7b481f"/><circle cx="${x+26}" cy="1533" r="14" fill="#fff"/>`;
+ h+='<rect x="-240" y="1575" width="570" height="16" fill="#5b3218"/><rect x="62" y="1500" width="20" height="300" fill="#4d2a10"/><circle cx="72" cy="1488" r="55" fill="#ffd978" opacity=".3"/><rect x="50" y="1462" width="44" height="52" rx="8" fill="#ffd978" stroke="#4d2a10" stroke-width="8"/>';
  h+='<rect x="895" y="1780" width="44" height="70" fill="#5b3218"/>';
  [[1520,100],[1600,135],[1690,165]].forEach(([y,w])=>h+=`<path d="M917 ${y-40}L${917+w} ${y+110}Q917 ${y+75} ${917-w} ${y+110}z" fill="#1f6b3f" stroke="#0f4527" stroke-width="5"/>`);
  for(let i=0;i<22;i++){const y=1550+i*11,w=30+i*5;h+=`<circle class="bulb" style="animation-delay:${i%4/3}s" cx="${917+(i*67%(2*w))-w}" cy="${y}" r="10" fill="${C[i%5]}"/>`}
  h+='<path d="M917 1455l12 28 30 3-23 20 7 30-26-16-26 16 7-30-23-20 30-3z" fill="#ffd23f"/>';
- $('bg').innerHTML=h;
+ const k=Math.min(1,Math.max(.7,+new URLSearchParams(location.search).get('safe')||.82)),place=`translate(${540*(1-k)}px,${230-188*k}px) scale(${k})`;
+ $('bg').innerHTML=`<g style="transform:${place};transform-origin:0 0">${h}</g>`;$('safe').style.transform=place;
  let n='';for(let i=0;i<70;i++)n+=`<circle class="flake" style="animation-duration:${9+i%7*2}s;animation-delay:-${i*1.7%14}s" cx="${i*193%1080}" cy="0" r="${2+i%3}" fill="#fff" opacity=".8"/>`;
  $('snow').innerHTML=n;
 })();
@@ -216,10 +281,14 @@ function folk(name){
  return `<svg viewBox="0 0 84 90"><path d="M8 90q4-38 34-38t34 38z" fill="${coat}" stroke="#2e1808" stroke-width="3"/><path d="M36 56l6 22 6-22z" fill="#fff"/><circle cx="42" cy="36" r="21" fill="${skin}" stroke="#2e1808" stroke-width="3"/><circle cx="34" cy="36" r="3"/><circle cx="50" cy="36" r="3"/><path d="M35 46q7 6 14 0" stroke="#6b2a1a" stroke-width="3" fill="none"/>${(h>>>12)%4==0?`<path d="M30 43q12-8 24 0q-12 5-24 0z" fill="${hair}"/>`:''}${pick(hat,15)}</svg>`;
 }
 function board(winners=[]){
- const top=[...players].sort((a,b)=>b[1].pts-a[1].pts);
- $('plates').innerHTML=[['VOIEVODUL',390,0],['VORNICUL',60,1],['LOGOFĂTUL',720,2]].map(([t,x,i])=>{const p=top[i];return `<div class="plate" style="left:${x}px;${i?'':'top:730px;height:130px'}"><h3>${i?'':'👑 '}${t}</h3><div>${p?esc(p[0]):'loc liber'}</div><small>${p?p[1].pts+' ⭐':'locul '+(i+1)}</small></div>`}).join('');
+ const top=[...gifters].sort((a,b)=>b[1]-a[1]).slice(0,3);
+ $('plates').innerHTML=[['VOIEVODUL',390,0],['VORNICUL',60,1],['LOGOFĂTUL',720,2]].map(([t,x,i])=>{const p=top[i];return `<div class="plate" style="left:${x}px;${i?'':'top:730px;height:130px'}"><h3>${i?'':'👑 '}${t}</h3><div>${p?esc(p[0]):'loc liber'}</div><small>${p?p[1]+' 🎁':'cu un cadou'}</small></div>`}).join('');
  let h='';
- const rest=top.slice(3).sort((a,b)=>(b[1].tier>1)-(a[1].tier>1));
+ // cei mai recent văzuți (donatorii au prioritate), așezați apoi după puncte
+ const up=new Set(top.map(t=>t[0]));
+ const rest=[...players].filter(([n,p])=>p.seen&&!up.has(n))
+  .sort((a,b)=>(!!b[1].tier-!!a[1].tier)||(b[1].seen-a[1].seen)).slice(0,18)
+  .sort((a,b)=>(!!b[1].tier-!!a[1].tier)||(b[1].pts-a[1].pts));
  for(let i=0;i<18;i++){
   const p=rest[i],x=15+(i%6)*175,y=868+(i/6|0)*135;
   h+=p?`<div class="seat${p[1].streak>=3?' fire':''}${p[1].tier>1?' vip':''}${answers.has(p[0])&&phase==='ask'?' done':''}${winners.includes(p[0])?' win':''}" style="left:${x}px;top:${y}px">${p[1].crown?'<span class="crown">👑</span>':''}${folk(p[1].look?p[0]+p[1].look:p[0])}<div class="ok">✓</div><div class="u">${esc(p[0])}</div><div class="p">⭐ ${p[1].pts}</div></div>`
@@ -241,7 +310,7 @@ function confetti(n,gold){
 function dance(ms){$('owl').classList.add('dance');clearTimeout(dance.t);dance.t=setTimeout(()=>$('owl').classList.remove('dance'),ms)}
 function addGoal(n){
  goal+=n;
- if(goal>=GOAL){goal=0;confetti(220);dance(7000);say('Am aprins bradul! Bravo, sat întreg!');toast('🎄 BRADUL E APRINS!')}
+ if(goal>=GOAL){goal=0;confetti(220);dance(7000);say(line('tree'));toast('🎄 BRADUL E APRINS!')}
  render();
 }
 function startSet(c){
@@ -255,7 +324,7 @@ function startVote(){
  $('cat').textContent='VOTAȚI CATEGORIA';$('text').textContent='Scrie 1, 2, 3 sau 4 în chat!';
  $('opts').innerHTML=choices.map((c,i)=>`<div class="opt" style="font-size:24px;gap:6px;padding:0 6px"><b>${i+1}</b><span>${c}</span><i>0</i></div>`).join('');
  $('round').innerHTML=`<span style="color:#ffd978">RUNDA ${Math.floor(setNo/5)+1}</span><br>setul ${setNo%5+1} din 5`;
- say('Alegeți voi ce urmează!');board();
+ say(line('vote')+`${choices.map((c,i)=>`${i+1}, ${c[0]+c.slice(1).toLowerCase()}`).join('; ')}.`,{q:true});board();
 }
 function endVote(){
  const n=choices.map((c,i)=>[...votes.values()].filter(v=>v===i).length);
@@ -267,7 +336,7 @@ function champion(){
  const top=[...players].sort((a,b)=>(b[1].round||0)-(a[1].round||0))[0];
  const name=top&&top[1].round?top[0]:null;
  $('cat').textContent='CAMPIONUL RUNDEI';$('text').textContent=name?`👑 ${name}: ${top[1].round} ⭐`:'Nimeni de data asta!';$('opts').innerHTML='';
- if(name){confetti(200,true);dance(6000);say(`Plecăciune în fața campionului: ${name}!`);top[1].crown=true}
+ if(name){confetti(200,true);dance(6000);say(line('champ',{n:spoken(name)}));top[1].crown=true}
  players.forEach(p=>p.round=0);board(name?[name]:[]);save();
 }
 function next(){
@@ -281,7 +350,9 @@ function next(){
  $('text').textContent=q;
  $('opts').innerHTML=opts.map((t,i)=>`<div class="opt"><b>${'ABC'[i]}</b><span>${esc(t)}</span><i></i></div>`).join('');
  $('round').innerHTML=`<span style="color:#ffd978">${cat}</span><br>întrebarea ${idx+1} din ${list.length}`;
- say(hard?'Atenție, vine imposibila! '+q:q);board();
+ speechQ=speechQ.filter(x=>x.prio);
+ if(Date.now()-lastTip>90000){lastTip=Date.now();say(line('tip'+(tipNo++%5+1)))}
+ say(`${hard?line('hard')+' ':''}${line('ask')} ${q}`,{q:true});board();
 }
 
 const TEASE=['Măi, măi… la școală ați fost?','Ați dat cu banul, așa-i?','Lasă, că la următoarea vă scoateți!','Bunica știa asta cu ochii închiși!'];
@@ -298,9 +369,12 @@ function reveal(){
  });
  [...$('opts').children].forEach((el,i)=>{el.classList.add(i===correct?'good':'bad');el.lastElementChild.textContent=[...answers.values()].filter(a=>a===i).length});
  const good=list[idx][1],wrong=answers.size-winners.length;
- if(onFire)say(`${onFire} e în flăcări! Trei la rând!`);
- else if(wrong>winners.length)say(`Era ${good}. ${pickOne(TEASE)}`);
- else say(winners.length?`Corect: ${good}. Bravo, ${winners.slice(0,2).join(' și ')}!`:`Corect era: ${good}.`);
+ const names=winners.slice(0,4).map(spoken),more=winners.length-names.length;
+ let text=line('right',{a:good})+' ';
+ if(!winners.length)text+=answers.size?line('tease'):'N-a răspuns nimeni.';
+ else{const n=more?names.join(', ')+', plus încă '+more:listNames(names);text+=line('who',{n,v:winners.length>1?'Au':'A'})}
+ if(onFire)text+=` ${spoken(onFire)} e în flăcări!`;
+ say(text);
  idx++;board(winners);addGoal(winners.length);save();
  setTimeout(answerChat,4500);
 }
@@ -319,7 +393,7 @@ const REPLIES=[
  [/cine (esti|e bufnita)|cum te (cheama|numesti)/,["{u}, sunt Nea Bufniță, staroste peste întrebări."]],
  [/ce (mai )?faci|ce zici|cum (esti|mai esti)/,["Bine, {u}! Stau pe băț și vă număr greșelile.","Ca la șezătoare, {u}: cu urechea la voi."]],
  [/cum (se )?(joaca|joc)|ce (fac|scriu|trebuie)/,["{u}, scrii A, B sau C în chat cât merge timpul. Atât!"]],
- [/clasament|punct|voievod|locul/,["{u}, fiecare răspuns bun face zece stele. Primii trei stau sus!"]],
+ [/clasament|punct|voievod|locul/,["{u}, fiecare răspuns bun face zece stele. Locurile de sus sunt ale celor care trimit cadouri."]],
  [/greu|imposibil|nu stiu|habar/,["{u}, greu? Abia m-am încălzit!","Nu te lăsa, {u}. Din trei variante, una tot nimerești."]],
  [/usor|simplu|fraier|prostii/,["Ușor, {u}? Stai să vină imposibila.","Aha, {u}. Te țin minte la următoarea."]],
  [/bravo|super|tare|frumos|imi place|fain/,["Mulțumesc, {u}! Mi s-au umflat penele.","{u}, vorbă bună. Poftim un loc lângă sobă."]],
@@ -344,9 +418,18 @@ let pending=null;
 function answerChat(){
  if(!pending||phase!=='reveal'||Date.now()-lastReply<8000)return;
  const r=pending;pending=null;lastReply=Date.now();
- left=Math.max(left,Math.ceil((1200+r.length*65)/1000));say(r);
+ say(r);
 }
 const greeted=new Set();let lastReply=0;
+let hello=[];
+// spune „bun venit” când bufnița nu vorbește; dacă intră mai mulți deodată, îi salută împreună
+setInterval(()=>{
+ if(!hello.length||paused||cur||speechQ.length)return;
+ if(!((phase==='ask'&&left<=ASK_TIME-6&&left>3)||(phase==='vote'&&left>3&&left<=9)))return;
+ const n=hello.splice(0,3).map(x=>x.slice(0,20)),more=hello.length;hello=[];
+ const names=n.length>1?n.slice(0,-1).join(', ')+' și '+n[n.length-1]:n[0];
+ say(line('hello',{n:names+(more?' și toți ceilalți':''),v:n.length>1||more?'ați':'ai'}));
+},500);
 const Live={
  chat(user,text,isSim){
   const t=String(text).trim(),m=t.toUpperCase().match(/^([ABC])[.!)]*$/),v=t.match(/^([1-4])[.!)]*$/);
@@ -356,18 +439,22 @@ const Live={
   const r=replyFor(user,t);
   if(r&&!pending){pending=r;if(phase==='reveal')setTimeout(answerChat,4500)}
  },
- join(user){if(!greeted.has(user)&&phase==='reveal'&&Date.now()-lastReply>15000){greeted.add(user);lastReply=Date.now();say(`Bine ai venit, ${user}!`)}},
+ join(user,isSim){
+  player(user,isSim);board();
+  if(greeted.has(user))return;
+  greeted.add(user);hello.push(user);toast(`👋 Bine ai venit, ${user}`);
+ },
  gift(user,gift,diamonds,isSim){
   const p=player(user,isSim);
   gifters.set(user,(gifters.get(user)||0)+diamonds);
   const tier=diamonds>=100?3:diamonds>=10?2:1;
   p.tier=Math.max(p.tier||0,tier);p.look=(p.look||0)+1;
-  if(tier===1)say(`Sărut mâna, ${user}, pentru ${gift}!`);
-  if(tier===2){confetti(60);say(`Ia uite la ${user}! Mulțumim pentru ${gift}!`)}
-  if(tier===3){p.crown=true;confetti(200,true);dance(6000);say(`BOIER MARE! ${user} a trimis ${gift}! Trăiască!`)}
+  if(tier===1)say(line('gift1',{u:spoken(user),g:gift}),{prio:true});
+  if(tier===2){confetti(60);say(line('gift2',{u:spoken(user),g:gift}),{prio:true})}
+  if(tier===3){p.crown=true;confetti(200,true);dance(6000);say(line('gift3',{u:spoken(user),g:gift}),{prio:true})}
   toast(`${user}: ${gift} 🎁`);board();addGoal(diamonds);save();
  },
- follow(user){say(`${user} s-a mutat în sat! Bine ai venit!`)}
+ follow(user){say(line('follow',{u:spoken(user)}))}
 };
 
 const FAKE=['Ana_M','Bogdan22','Cristi.GL','Dana','Ela_13','Florin','Gigi','Ioana.r','Mihai_07','Radu','Sorin','Alina_B','Vlad99','Maria','Petrica','Nico','Teo.M','Andra','Cosmin','Lia','Marius','Oana_R','Stefan','Iulia'];
@@ -397,19 +484,20 @@ let last=performance.now();
 setInterval(()=>{
  const now=performance.now(),dt=(now-last)/1000;last=now;
  if(paused)return;
- left-=dt;
+ const waiting=cur?.q||speechQ.some(x=>x.q); // încă citește întrebarea
+ if(!waiting)left-=dt;
  $('timer').textContent=phase==='ask'?`⏱ ${Math.max(0,Math.ceil(left))} · ${answers.size} răspunsuri`:phase==='reveal'?`${answers.size} răspunsuri`:phase==='vote'?`⏱ ${Math.max(0,Math.ceil(left))}`:'';
  $('fill').style.width=phase==='ask'?Math.max(0,left/ASK_TIME*100)+'%':phase==='vote'?Math.max(0,left/12*100)+'%':'0%';
- if(left<=0)phase==='ask'?reveal():phase==='vote'?endVote():next();
+ if(left<=0&&(phase==='ask'||phase==='vote'||(!cur&&!speechQ.length)))phase==='ask'?reveal():phase==='vote'?endVote():next();
 },100);
 setInterval(simulate,250);
 
 addEventListener('keydown',e=>{
  const k=e.key.toLowerCase();
  if(k==='s'){sim=!sim;if(!sim)clearSim();$('simS').textContent=sim?'PORNIT':'OPRIT'}
- if(k==='v'){voice=!voice;$('voS').textContent=voice?'PORNITĂ':'OPRITĂ';if(voice)say('Salut! Sunt Nea Bufniță.');else window.speechSynthesis&&speechSynthesis.cancel()}
+ if(k==='v'){voice=!voice;$('voS').textContent=voice?'PORNITĂ':'OPRITĂ';if(voice)say('Salut! Sunt Nea Bufniță.');else{window.speechSynthesis&&speechSynthesis.cancel();player_.a&&player_.a.pause();if(cur)finish(cur.id)}}
  if(k===' '){e.preventDefault();paused=!paused;toast(paused?'PAUZĂ':'')}
- if(k==='r'&&confirm('Ștergi clasamentul?')){players.clear();answers.clear();gifters.clear();goal=0;render();save();board()}
+ if(k==='r'&&confirm('Ștergi clasamentul?')){players.clear();answers.clear();gifters.clear();greeted.clear();hello=[];goal=0;render();save();board()}
  const G={g:['Trandafir',1],j:['Parfum',20],k:['Cadou mare',100]}[k];if(G&&sim)Live.gift('test·Sponsor',G[0],G[1],true);
  if(k==='h')$('panel').hidden=!$('panel').hidden;
 });
