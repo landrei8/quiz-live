@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz LIVE - Nea Bufniță</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Segoe UI",system-ui,sans-serif}
+#stage{position:absolute;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;color:#fff;background:#0d1b3a;font-family:Georgia,"Times New Roman",serif}
+#stage>svg{position:absolute}
+.card{position:absolute;left:30px;width:1020px}
+#ai{position:absolute;top:188px;width:100%;text-align:center;font:26px "Segoe UI",sans-serif;text-shadow:0 2px 4px #000}
+#q{top:232px;height:306px;background:#fff6e2;color:#2a1d12;padding:18px 26px;border:7px solid #b8742c;border-radius:30px;box-shadow:0 10px 24px #0008,inset 0 0 0 3px #f3d79b}
+#meta{display:flex;justify-content:space-between;font-size:28px;font-weight:700;color:#a63a22}
+#text{font-size:42px;font-weight:800;line-height:1.1;height:100px;display:flex;align-items:center}
+#opts{display:flex;gap:12px}
+.opt{flex:1;display:flex;align-items:center;gap:10px;height:98px;padding:0 10px;border-radius:18px;background:#f0e0bd;border:3px solid #c79a57;font-size:29px;line-height:1.05;font-weight:700;transition:.3s}
+.opt b{width:48px;height:48px;border-radius:50%;background:#8e2a1e;color:#fff;display:grid;place-items:center;flex:none}
+.opt i{margin-left:auto;font-style:normal;font-size:26px}
+.opt.good{background:#37a85f;border-color:#1f7a41;color:#fff}.opt.bad{opacity:.35}
+#bar{height:12px;margin-top:14px;background:#e5d5b5;border-radius:9px;overflow:hidden}#fill{height:100%;background:#c9452b}
+.plate{position:absolute;top:742px;width:300px;height:118px;border-radius:16px;background:linear-gradient(#a3251f,#6d140f);border:5px solid #e7b64b;text-align:center;box-shadow:0 8px 14px #0007;padding-top:6px}
+.plate h3{font-size:28px;color:#ffd978}.plate div{font:700 30px "Segoe UI",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}.plate small{font-size:23px;color:#ffe9b0}
+.seat{position:absolute;width:170px;height:130px;text-align:center}
+.seat svg{position:absolute;left:43px;top:0;width:84px;height:90px}
+.seat .u{position:absolute;top:80px;width:100%;font:700 21px "Segoe UI",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 3px #000,0 0 4px #000}
+.seat .p{position:absolute;top:104px;width:100%;font:800 20px "Segoe UI",sans-serif;color:#ffd978;text-shadow:0 2px 3px #000}
+.seat .ok{position:absolute;right:28px;top:4px;width:34px;height:34px;border-radius:50%;background:#37a85f;font:800 22px/34px sans-serif;display:none;border:2px solid #fff}
+.seat.done .ok{display:block}.seat.empty{opacity:.3}
+.seat.win svg{animation:jump .5s 4 alternate}@keyframes jump{to{transform:translateY(-14px)}}
+.sign{position:absolute;background:linear-gradient(#a96a32,#7b481f);border:5px solid #4d2a10;border-radius:16px;text-align:center;box-shadow:0 8px 14px #0007;color:#fff0c4;font-weight:700}
+#say{position:absolute;left:30px;width:380px;top:1330px;min-height:90px;background:#fff;color:#2a1d12;border:5px solid #b8742c;border-radius:30px;padding:16px 20px;font-size:30px;font-weight:700;text-align:center;opacity:0;transition:.25s;z-index:3}
+#say.on{opacity:1}
+#owl{left:320px;top:1335px;width:450px;height:530px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.lid{transform-origin:center;transform-box:fill-box;transform:scaleY(0);animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
+.talk #low{animation:beak .22s infinite alternate}@keyframes beak{to{transform:translateY(16px)}}
+.bulb{animation:glow 1.4s infinite alternate}@keyframes glow{to{opacity:.3}}
+.flake{animation:fall linear infinite}@keyframes fall{from{transform:translateY(-60px)}to{transform:translateY(1960px)}}
+#toast{position:absolute;right:20px;top:1565px;width:300px;text-align:right;font:800 30px "Segoe UI",sans-serif;color:#ffd978;text-shadow:0 3px 6px #000;z-index:3}
+#goal{position:absolute;left:230px;top:1278px;width:620px;height:46px;border-radius:24px;background:#3a2414;border:4px solid #e7b64b;overflow:hidden;font:800 24px/38px "Segoe UI",sans-serif;text-align:center;z-index:2}
+#goal i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#1f8a4c,#5ee06a);transition:.5s}#goal span{position:relative;text-shadow:0 2px 3px #000}
+.seat.fire::after{content:"🔥";position:absolute;left:28px;top:-8px;font-size:34px}
+.seat.vip svg{filter:drop-shadow(0 0 10px #ffd23f)}.seat .crown{position:absolute;left:64px;top:-26px;font-size:32px;z-index:2}
+#owl.dance{animation:dance .5s ease-in-out infinite alternate}@keyframes dance{from{transform:rotate(-9deg) translateY(0)}to{transform:rotate(9deg) translateY(-45px)}}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:4}
+#fx b{position:absolute;top:-40px;width:16px;height:26px;animation:drop 3s linear forwards}@keyframes drop{to{transform:translateY(2000px) rotate(900deg)}}
+#panel{position:fixed;left:10px;top:10px;font-size:13px;color:#bbb;background:#000c;padding:10px;border-radius:8px;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="stage">
+ <svg id="bg" width="1080" height="1920"></svg>
+ <div id="ai">Personaj animat · voce sintetică</div>
+ <div id="q" class="card"><div id="meta"><span id="cat"></span><span id="timer"></span></div><div id="text"></div><div id="opts"></div><div id="bar"><div id="fill"></div></div></div>
+ <div class="sign" style="left:28px;top:570px;width:250px;height:150px;font-size:23px;line-height:1.35;padding-top:6px"><span style="font-size:28px;color:#ffd978">CUM JOCI</span><br>scrie A, B sau C<br>corect = 10 ⭐<br>5 din 5 = +50 ⭐</div>
+ <div class="sign" id="sponsors" style="right:28px;top:570px;width:250px;height:150px;font-size:23px;line-height:1.35;padding-top:6px"></div>
+ <div id="plates"></div><div id="seats"></div>
+ <div class="sign" id="round" style="right:30px;top:1335px;width:280px;height:130px;padding-top:14px;font-size:30px"></div>
+ <div id="goal"><i></i><span></span></div>
+ <div id="say"></div><div id="toast"></div><div id="fx"></div>
+ <svg id="owl" viewBox="0 0 480 565">
+  <ellipse cx="240" cy="548" rx="150" ry="16" fill="#0002"/>
+  <g stroke="#3a2414" stroke-width="5" stroke-linejoin="round">
+   <path d="M165 440h60v70h-60zM255 440h60v70h-60z" fill="#f6f1e4"/>
+   <path d="M150 505h80q12 34-20 36h-78q-10-22 18-36zM250 505h80q28 14 18 36h-78q-32-2-20-36z" fill="#b97a3c"/>
+   <path d="M130 270q110-40 220 0l25 190q-135 45-270 0z" fill="#f8f3e6"/>
+   <path d="M128 272q40-18 70-20l5 220q-50-2-98-14zM352 272q-40-18-70-20l-5 220q50-2 98-14z" fill="#4a2f1d"/>
+   <path d="M133 385q107 25 214 0l4 34q-111 27-222 0z" fill="#a9261d"/>
+  </g>
+  <path d="M224 290v80m32-80v80" stroke="#c0392b" stroke-width="10" stroke-dasharray="8 7"/>
+  <path d="M130 285q-75 60-35 150q50-30 60-110zM350 285q75 60 35 150q-50-30-60-110z" fill="#8a5a36" stroke="#3a2414" stroke-width="5"/>
+  <path d="M100 90l15 100 85-55zM380 90l-15 100-85-55z" fill="#8a5a36" stroke="#3a2414" stroke-width="5"/>
+  <ellipse cx="240" cy="190" rx="150" ry="115" fill="#9c6a42" stroke="#3a2414" stroke-width="6"/>
+  <g fill="#fff8ea"><circle cx="178" cy="188" r="56"/><circle cx="302" cy="188" r="56"/></g>
+  <g fill="#1d130c"><circle cx="186" cy="192" r="24"/><circle cx="294" cy="192" r="24"/></g>
+  <g fill="#fff"><circle cx="195" cy="183" r="8"/><circle cx="303" cy="183" r="8"/></g>
+  <g fill="#8a5a36"><circle class="lid" cx="178" cy="188" r="54"/><circle class="lid" cx="302" cy="188" r="54"/></g>
+  <path d="M120 135l95 20M360 135l-95 20" stroke="#e9e2d4" stroke-width="18" stroke-linecap="round"/>
+  <path id="low" d="M220 248h40l-20 30z" fill="#c97a1e"/><path d="M210 222h60l-30 44z" fill="#f4a62a" stroke="#3a2414" stroke-width="4"/>
+  <path d="M135 128Q125 0 250 5Q365 0 345 128Q240 98 135 128z" fill="#1c1a1d"/>
+  <path d="M160 105q8-14 18 0m12-30q8-14 18 0m22 22q8-14 18 0m12-45q8-14 18 0m22 45q8-14 18 0m-150-58q8-14 18 0m45-22q8-14 18 0" stroke="#4b474e" stroke-width="7" fill="none"/>
+  <path d="M405 300v245" stroke="#6b4320" stroke-width="16" stroke-linecap="round"/>
+ </svg>
+ <svg id="snow" width="1080" height="1920" style="left:0;top:0;pointer-events:none"></svg>
+</div>
+<div id="panel" hidden>
+ TEST (apasă H ca să-l ascunzi)<br>
+ <b>S</b> chat simulat: <span id="simS">OPRIT</span><br>
+ <b>G / J / K</b> cadou de test mic / mediu / mare<br>
+ <b>V</b> voce: <span id="voS">OPRITĂ</span><br>
+ <b>Space</b> pauză · <b>R</b> șterge clasamentul · <b>H</b> ascunde panoul
+</div>
+<script>
+// Întrebări: [categorie, întrebare, corect, greșit, greșit]
+const SETS = {
+ "GEOGRAFIE":[["Care este capitala Australiei?","Canberra","Sydney","Melbourne"],["Ce râu trece prin Budapesta?","Dunărea","Tisa","Rinul"],["Care este cel mai înalt vârf din România?","Moldoveanu","Negoiu","Omu"],["În ce țară se află orașul Marrakech?","Maroc","Egipt","Tunisia"],["Care este cel mai mare ocean?","Pacific","Atlantic","Indian"]],
+ "ISTORIE":[["În ce an a avut loc Mica Unire?","1859","1877","1918"],["Cine a fost domnitorul Unirii Principatelor?","Alexandru Ioan Cuza","Carol I","Mihai Viteazul"],["În ce an a căzut Zidul Berlinului?","1989","1985","1991"],["Cine a condus Moldova între 1457 și 1504?","Ștefan cel Mare","Petru Rareș","Alexandru cel Bun"],["Ce popor a construit Machu Picchu?","Incașii","Aztecii","Mayașii"]],
+ "ȘTIINȚĂ":[["Care este simbolul chimic al aurului?","Au","Ag","Fe"],["Ce planetă este cea mai apropiată de Soare?","Mercur","Venus","Marte"],["Ce gaz absorb plantele la fotosinteză?","Dioxid de carbon","Oxigen","Azot"],["Câte oase are de obicei un adult?","206","186","256"],["La câte grade Celsius fierbe apa la nivelul mării?","100","90","110"]],
+ "ROMÂNIA":[["Cine a scris „Amintiri din copilărie”?","Ion Creangă","Ion Luca Caragiale","Mihai Eminescu"],["Ce sculptor a creat Coloana Infinitului?","Constantin Brâncuși","Ion Jalea","Dimitrie Paciurea"],["În ce oraș se află Coloana Infinitului?","Târgu Jiu","Craiova","Pitești"],["Ce mare mărginește România?","Marea Neagră","Marea Adriatică","Marea Egee"],["Cine a compus „Rapsodia Română”?","George Enescu","Ciprian Porumbescu","Anton Pann"]],
+ "DIVERSE":[["Câte minute are o zi?","1440","1240","1640"],["Câte laturi are un hexagon?","6","5","8"],["Care este cel mai mare animal de pe Pământ?","Balena albastră","Elefantul african","Cașalotul"],["Câți jucători de handbal are o echipă pe teren?","7","6","8"],["Ce număr roman este L?","50","100","500"]]
+};
+Object.assign(SETS,{
+ "FOTBAL":[["Câți jucători are o echipă de fotbal pe teren?","11","10","12"],["Cât durează un meci, fără prelungiri?","90 de minute","80 de minute","100 de minute"],["Cine a câștigat Campionatul Mondial din 2022?","Argentina","Franța","Brazilia"],["De la câți metri se bate penalty-ul?","11","9","13"],["Ce fotbalist român e supranumit „Regele”?","Gheorghe Hagi","Adrian Mutu","Gheorghe Popescu"]],
+ "MAȘINI":[["În ce oraș se află uzina Dacia?","Mioveni","Craiova","Brașov"],["Ce marcă are patru inele în siglă?","Audi","BMW","Opel"],["În ce oraș are sediul BMW?","München","Stuttgart","Berlin"],["În ce localitate italiană are sediul Ferrari?","Maranello","Monza","Torino"],["Ce firmă produce Model 3?","Tesla","Volvo","Toyota"]],
+ "MUZICĂ":[["Câte corzi are o chitară clasică?","6","4","7"],["Câte corzi are o vioară?","4","5","6"],["Cine a fost solistul trupei Queen?","Freddie Mercury","David Bowie","Elton John"],["Din ce oraș provin The Beatles?","Liverpool","Londra","Manchester"],["Câte clape are un pian standard?","88","76","96"]]
+});
+// Întrebarea „imposibilă” de la finalul fiecărui set
+const HARD={
+ "GEOGRAFIE":["Care este capitala Noii Zeelande?","Wellington","Auckland","Christchurch"],
+ "ISTORIE":["În ce an a avut loc bătălia de la Posada?","1330","1395","1475"],
+ "ȘTIINȚĂ":["Ce element are numărul atomic 26?","Fierul","Cuprul","Zincul"],
+ "ROMÂNIA":["În ce an a fost inaugurată Coloana Infinitului?","1938","1928","1948"],
+ "DIVERSE":["Ce număr este D în cifre romane?","500","100","1000"],
+ "FOTBAL":["Cine a apărat 4 penalty-uri în finala de la Sevilla, 1986?","Helmuth Duckadam","Silviu Lung","Dumitru Stîngaciu"],
+ "MAȘINI":["În ce an și-a brevetat Karl Benz automobilul?","1886","1896","1908"],
+ "MUZICĂ":["În ce an s-a născut George Enescu?","1881","1871","1895"]
+};
+const RANKS=[[500,"GENIU"],[300,"PROFESOR"],[150,"OLIMPIC"],[50,"STUDENT"],[0,"BOBOC"]];
+const ASK_TIME=20, REVEAL_TIME=7;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let players=new Map();
+try{players=new Map(JSON.parse(localStorage.getItem('quizPlayers')||'[]'))}catch(e){}
+const gifters=new Map();const GOAL=300;
+const save=()=>{try{localStorage.setItem('quizPlayers',JSON.stringify([...players].filter(([,p])=>!p.sim)))}catch(e){}};
+function player(name,sim){ if(!players.has(name))players.set(name,{pts:0,streak:0,sim});return players.get(name) }
+
+let setNo=0,votes=new Map(),choices=[],goal=0,cat,list=[],idx=0,answers=new Map(),phase='',left=0,correct=0,paused=false,sim=false,voice=false;
+
+function say(t){
+ $('say').textContent=t;$('say').classList.add('on');$('owl').classList.add('talk');
+ clearTimeout(say.a);clearTimeout(say.b);
+ const ms=Math.min(6000,1200+t.length*55);
+ say.a=setTimeout(()=>$('owl').classList.remove('talk'),ms*.8);
+ say.b=setTimeout(()=>$('say').classList.remove('on'),ms);
+ if(voice&&window.speechSynthesis){
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='ro-RO';
+  const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ro'));if(v)u.voice=v;
+  speechSynthesis.speak(u);
+ }
+}
+function toast(t){$('toast').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',3000)}
+
+// Decor desenat din cod
+(function(){
+ let h='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1536"/><stop offset="1" stop-color="#34507f"/></linearGradient></defs><rect width="1080" height="620" fill="url(#sky)"/>';
+ for(let i=0;i<80;i++)h+=`<circle class="bulb" style="animation-delay:${i%9/6}s" cx="${i*137%1080}" cy="${i*71%520}" r="${1+i%3}" fill="#fff"/>`;
+ h+='<circle cx="945" cy="120" r="52" fill="#fff3c4"/><circle cx="968" cy="104" r="45" fill="#0f1b3f"/>';
+ // peretele de lemn, acoperiș cu zăpadă și scoarța
+ h+='<rect y="545" width="1080" height="725" fill="#5b3218"/>';
+ for(let x=0;x<1080;x+=60)h+=`<path d="M${x} 545v725" stroke="#3f210e" stroke-width="5"/>`;
+ h+='<rect x="300" y="560" width="480" height="165" fill="#9d1f1b" stroke="#e7b64b" stroke-width="8"/>';
+ for(let x=335;x<760;x+=52)for(let y=592;y<710;y+=45)h+=`<path d="M${x} ${y-18}l18 18-18 18-18-18z" fill="${(x+y)%2?'#f1d58a':'#2f6b4f'}"/><path d="M${x} ${y-7}l7 7-7 7-7-7z" fill="#fff4d6"/>`;
+ h+='<path d="M0 548'+' q45 34 90 0'.repeat(12)+'v-14H0z" fill="#f4f8ff"/>';
+ // ghirlanda
+ h+='<path d="M0 553'+' q108 44 216 0'.repeat(5)+'" fill="none" stroke="#1f4d2e" stroke-width="9"/>';
+ const C=['#ff4d4d','#ffd23f','#4dd2ff','#5ee06a','#ff7bd5'];
+ for(let i=0;i<40;i++){const x=i*27+13,t=(x%216)/216,y=553+88*t*(1-t)+8;h+=`<circle class="bulb" style="animation-delay:${i%5/4}s" cx="${x}" cy="${y}" r="8" fill="${C[i%5]}"/>`}
+ // băncile
+ for(const y of [950,1085,1220])h+=`<rect y="${y}" width="1080" height="44" fill="#8a5128"/><rect y="${y}" width="1080" height="8" fill="#f4f8ff" opacity=".85"/><rect y="${y+44}" width="1080" height="10" fill="#2e1808"/>`;
+ // curtea cu zăpadă
+ h+='<path d="M0 1275q270-40 540 0t540 0v645H0z" fill="#eaf2fc"/><ellipse cx="540" cy="1850" rx="330" ry="55" fill="#d3e1f2"/>';
+ for(let i=0;i<9;i++)h+=`<path d="M${i*167%1000} ${1420+i*53}q40 14 80 0" stroke="#c4d6ec" stroke-width="7" fill="none"/>`;
+ // gard, felinar, brad
+ for(let x=0;x<320;x+=55)h+=`<path d="M${x+10} 1660v-110l16-18 16 18v110z" fill="#7b481f"/><circle cx="${x+26}" cy="1533" r="14" fill="#fff"/>`;
+ h+='<rect y="1575" width="330" height="16" fill="#5b3218"/><rect x="62" y="1500" width="20" height="300" fill="#4d2a10"/><circle cx="72" cy="1488" r="55" fill="#ffd978" opacity=".3"/><rect x="50" y="1462" width="44" height="52" rx="8" fill="#ffd978" stroke="#4d2a10" stroke-width="8"/>';
+ h+='<rect x="895" y="1780" width="44" height="70" fill="#5b3218"/>';
+ [[1520,100],[1600,135],[1690,165]].forEach(([y,w])=>h+=`<path d="M917 ${y-40}L${917+w} ${y+110}Q917 ${y+75} ${917-w} ${y+110}z" fill="#1f6b3f" stroke="#0f4527" stroke-width="5"/>`);
+ for(let i=0;i<22;i++){const y=1550+i*11,w=30+i*5;h+=`<circle class="bulb" style="animation-delay:${i%4/3}s" cx="${917+(i*67%(2*w))-w}" cy="${y}" r="10" fill="${C[i%5]}"/>`}
+ h+='<path d="M917 1455l12 28 30 3-23 20 7 30-26-16-26 16 7-30-23-20 30-3z" fill="#ffd23f"/>';
+ $('bg').innerHTML=h;
+ let n='';for(let i=0;i<70;i++)n+=`<circle class="flake" style="animation-duration:${9+i%7*2}s;animation-delay:-${i*1.7%14}s" cx="${i*193%1080}" cy="0" r="${2+i%3}" fill="#fff" opacity=".8"/>`;
+ $('snow').innerHTML=n;
+})();
+
+// Fiecare nume primește mereu același omuleț
+function folk(name){
+ let h=0;for(const c of name)h=(h*31+c.codePointAt(0))>>>0;
+ const pick=(a,k)=>a[(h>>>k)%a.length];
+ const skin=pick(['#f1c7a0','#e2a97c','#c98a5e','#f6d5b5'],0),coat=pick(['#e9dfc6','#2f5d8a','#8e2a1e','#3f6b45','#6b3f7a','#f4f0e4'],3),hair=pick(['#3a2414','#1c1a1d','#8a5a2b','#c9a15a','#777'],6);
+ const hat=[`<path d="M22 30Q20-2 42 1Q64-2 62 30Q42 20 22 30z" fill="#1c1a1d"/>`,
+  `<ellipse cx="42" cy="22" rx="32" ry="8" fill="#d9a93f"/><path d="M26 22q2-22 16-20q14-2 16 20z" fill="#e8bd55"/><path d="M27 19h30" stroke="#8e2a1e" stroke-width="5"/>`,
+  `<path d="M18 46Q12 2 42 4q30-2 24 42q-4-28-24-28T18 46z" fill="${pick(['#c0392b','#2a5ea8','#e8e0cc','#2f7a4f'],9)}"/>`,
+  `<path d="M22 32q-4-30 20-28q24-2 20 28q-8-14-20-14t-20 14z" fill="${hair}"/>`,
+  `<path d="M22 32q-4-30 20-28q24-2 20 28q-8-14-20-14t-20 14z" fill="${hair}"/><g fill="#e74c3c"><circle cx="28" cy="14" r="6"/><circle cx="42" cy="8" r="6"/><circle cx="56" cy="14" r="6"/></g>`];
+ return `<svg viewBox="0 0 84 90"><path d="M8 90q4-38 34-38t34 38z" fill="${coat}" stroke="#2e1808" stroke-width="3"/><path d="M36 56l6 22 6-22z" fill="#fff"/><circle cx="42" cy="36" r="21" fill="${skin}" stroke="#2e1808" stroke-width="3"/><circle cx="34" cy="36" r="3"/><circle cx="50" cy="36" r="3"/><path d="M35 46q7 6 14 0" stroke="#6b2a1a" stroke-width="3" fill="none"/>${(h>>>12)%4==0?`<path d="M30 43q12-8 24 0q-12 5-24 0z" fill="${hair}"/>`:''}${pick(hat,15)}</svg>`;
+}
+function board(winners=[]){
+ const top=[...players].sort((a,b)=>b[1].pts-a[1].pts);
+ $('plates').innerHTML=[['VOIEVODUL',390,0],['VORNICUL',60,1],['LOGOFĂTUL',720,2]].map(([t,x,i])=>{const p=top[i];return `<div class="plate" style="left:${x}px;${i?'':'top:730px;height:130px'}"><h3>${i?'':'👑 '}${t}</h3><div>${p?esc(p[0]):'loc liber'}</div><small>${p?p[1].pts+' ⭐':'locul '+(i+1)}</small></div>`}).join('');
+ let h='';
+ const rest=top.slice(3).sort((a,b)=>(b[1].tier>1)-(a[1].tier>1));
+ for(let i=0;i<18;i++){
+  const p=rest[i],x=15+(i%6)*175,y=868+(i/6|0)*135;
+  h+=p?`<div class="seat${p[1].streak>=3?' fire':''}${p[1].tier>1?' vip':''}${answers.has(p[0])&&phase==='ask'?' done':''}${winners.includes(p[0])?' win':''}" style="left:${x}px;top:${y}px">${p[1].crown?'<span class="crown">👑</span>':''}${folk(p[1].look?p[0]+p[1].look:p[0])}<div class="ok">✓</div><div class="u">${esc(p[0])}</div><div class="p">⭐ ${p[1].pts}</div></div>`
+   :`<div class="seat empty" style="left:${x}px;top:${y}px">${folk('liber'+i)}<div class="u">loc liber</div></div>`;
+ }
+ $('seats').innerHTML=h;
+}
+
+function render(){
+ $('goal').firstElementChild.style.width=Math.min(100,goal/GOAL*100)+'%';
+ $('goal').lastElementChild.textContent=`🎄 APRINDEM BRADUL  ${Math.min(goal,GOAL)} / ${GOAL}`;
+ const g=[...gifters].sort((a,b)=>b[1]-a[1]).slice(0,3);
+ $('sponsors').innerHTML='<span style="font-size:28px;color:#ffd978">SPONSORI 🎁</span><br>'+(g.length?g.map(([n,d])=>`${esc(n.slice(0,12))} · ${d}`).join('<br>'):'mulțumim!');
+}
+function confetti(n,gold){
+ const C=gold?['#ffd23f','#fff0a8','#e7b64b']:['#ff4d4d','#ffd23f','#4dd2ff','#5ee06a','#ff7bd5'];
+ for(let i=0;i<n;i++){const b=document.createElement('b');b.style.cssText=`left:${Math.random()*1060}px;background:${C[i%C.length]};animation-delay:${Math.random()*1.5}s`;$('fx').appendChild(b);setTimeout(()=>b.remove(),5000)}
+}
+function dance(ms){$('owl').classList.add('dance');clearTimeout(dance.t);dance.t=setTimeout(()=>$('owl').classList.remove('dance'),ms)}
+function addGoal(n){
+ goal+=n;
+ if(goal>=GOAL){goal=0;confetti(220);dance(7000);say('Am aprins bradul! Bravo, sat întreg!');toast('🎄 BRADUL E APRINS!')}
+ render();
+}
+function startSet(c){
+ cat=c;setNo++;
+ list=[...shuffle(SETS[c]).slice(0,4),HARD[c]];idx=0;
+ players.forEach(p=>p.ok=0);next();
+}
+function startVote(){
+ phase='vote';left=12;votes=new Map();answers=new Map();
+ choices=shuffle(Object.keys(SETS).filter(c=>c!==cat)).slice(0,4);
+ $('cat').textContent='VOTAȚI CATEGORIA';$('text').textContent='Scrie 1, 2, 3 sau 4 în chat!';
+ $('opts').innerHTML=choices.map((c,i)=>`<div class="opt" style="font-size:24px;gap:6px;padding:0 6px"><b>${i+1}</b><span>${c}</span><i>0</i></div>`).join('');
+ $('round').innerHTML=`<span style="color:#ffd978">RUNDA ${Math.floor(setNo/5)+1}</span><br>setul ${setNo%5+1} din 5`;
+ say('Alegeți voi ce urmează!');board();
+}
+function endVote(){
+ const n=choices.map((c,i)=>[...votes.values()].filter(v=>v===i).length);
+ const best=Math.max(...n),win=shuffle(choices.filter((c,i)=>n[i]===best))[0];
+ startSet(win);toast('A câștigat: '+win);
+}
+function champion(){
+ phase='champ';left=10;
+ const top=[...players].sort((a,b)=>(b[1].round||0)-(a[1].round||0))[0];
+ const name=top&&top[1].round?top[0]:null;
+ $('cat').textContent='CAMPIONUL RUNDEI';$('text').textContent=name?`👑 ${name}: ${top[1].round} ⭐`:'Nimeni de data asta!';$('opts').innerHTML='';
+ if(name){confetti(200,true);dance(6000);say(`Plecăciune în fața campionului: ${name}!`);top[1].crown=true}
+ players.forEach(p=>p.round=0);board(name?[name]:[]);save();
+}
+function next(){
+ if(phase==='champ')return startVote();
+ if(idx>=list.length)return setNo%5===0?champion():startVote();
+ const [q,...o]=list[idx];
+ const opts=shuffle(o);correct=opts.indexOf(o[0]);
+ answers=new Map();phase='ask';left=ASK_TIME;
+ const hard=idx===list.length-1;
+ $('cat').textContent=`${cat} · ${idx+1} din ${list.length}${hard?' · 💀 IMPOSIBILA':''}`;
+ $('text').textContent=q;
+ $('opts').innerHTML=opts.map((t,i)=>`<div class="opt"><b>${'ABC'[i]}</b><span>${esc(t)}</span><i></i></div>`).join('');
+ $('round').innerHTML=`<span style="color:#ffd978">${cat}</span><br>întrebarea ${idx+1} din ${list.length}`;
+ say(hard?'Atenție, vine imposibila! '+q:q);board();
+}
+
+const TEASE=['Măi, măi… la școală ați fost?','Ați dat cu banul, așa-i?','Lasă, că la următoarea vă scoateți!','Bunica știa asta cu ochii închiși!'];
+const pickOne=a=>a[Math.random()*a.length|0];
+function reveal(){
+ phase='reveal';left=REVEAL_TIME;
+ const winners=[];let onFire=null;
+ players.forEach((p,n)=>{
+  if(answers.get(n)===correct){
+   p.pts+=10;p.round=(p.round||0)+10;p.ok=(p.ok||0)+1;p.streak=(p.streak||0)+1;winners.push(n);
+   if(p.streak===3)onFire=n;
+   if(p.ok===5){p.pts+=50;p.round+=50;toast(`${n}: 5 din 5! +50 ⭐`)}
+  } else p.streak=0;
+ });
+ [...$('opts').children].forEach((el,i)=>{el.classList.add(i===correct?'good':'bad');el.lastElementChild.textContent=[...answers.values()].filter(a=>a===i).length});
+ const good=list[idx][1],wrong=answers.size-winners.length;
+ if(onFire)say(`${onFire} e în flăcări! Trei la rând!`);
+ else if(wrong>winners.length)say(`Era ${good}. ${pickOne(TEASE)}`);
+ else say(winners.length?`Corect: ${good}. Bravo, ${winners.slice(0,2).join(' și ')}!`:`Corect era: ${good}.`);
+ idx++;board(winners);addGoal(winners.length);save();
+}
+
+// ---- Evenimente din LIVE. La pasul 3 le trimite conectorul TikTok. ----
+const greeted=new Set();let lastReply=0;
+const Live={
+ chat(user,text,isSim){
+  const t=String(text).trim(),m=t.toUpperCase().match(/^([ABC])[.!)]*$/),v=t.match(/^([1-4])[.!)]*$/);
+  if(m&&phase==='ask'&&!answers.has(user)){player(user,isSim);answers.set(user,'ABC'.indexOf(m[1]));board();return}
+  if(v&&phase==='vote'&&!votes.has(user)){votes.set(user,v[1]-1);[...$('opts').children].forEach((el,i)=>el.lastElementChild.textContent=[...votes.values()].filter(x=>x===i).length);return}
+  // replici simple; răspunsurile libere cu AI vin la pasul 4
+  if(Date.now()-lastReply<8000||phase!=='reveal')return;
+  const l=t.toLowerCase();let r;
+  if(/^(salut|bun[aă]|hei|servus|noroc)/.test(l))r=`Noroc, ${user}! Ia loc pe bancă.`;
+  else if(/cine e[sș]ti/.test(l))r=`${user}, sunt Nea Bufniță, staroste peste întrebări.`;
+  else if(/greu|imposibil/.test(l))r=`${user}, greu? Abia m-am încălzit!`;
+  if(r){lastReply=Date.now();say(r)}
+ },
+ join(user){if(!greeted.has(user)&&phase==='reveal'&&Date.now()-lastReply>15000){greeted.add(user);lastReply=Date.now();say(`Bine ai venit, ${user}!`)}},
+ gift(user,gift,diamonds,isSim){
+  const p=player(user,isSim);
+  gifters.set(user,(gifters.get(user)||0)+diamonds);
+  const tier=diamonds>=100?3:diamonds>=10?2:1;
+  p.tier=Math.max(p.tier||0,tier);p.look=(p.look||0)+1;
+  if(tier===1)say(`Sărut mâna, ${user}, pentru ${gift}!`);
+  if(tier===2){confetti(60);say(`Ia uite la ${user}! Mulțumim pentru ${gift}!`)}
+  if(tier===3){p.crown=true;confetti(200,true);dance(6000);say(`BOIER MARE! ${user} a trimis ${gift}! Trăiască!`)}
+  toast(`${user}: ${gift} 🎁`);board();addGoal(diamonds);save();
+ },
+ follow(user){say(`${user} s-a mutat în sat! Bine ai venit!`)}
+};
+
+const FAKE=['Ana_M','Bogdan22','Cristi.GL','Dana','Ela_13','Florin','Gigi','Ioana.r','Mihai_07','Radu','Sorin','Alina_B','Vlad99','Maria','Petrica','Nico','Teo.M','Andra','Cosmin','Lia','Marius','Oana_R','Stefan','Iulia'];
+function simulate(){
+ if(!sim||paused||(phase!=='ask'&&phase!=='vote'))return;
+ const u='test·'+FAKE[Math.random()*FAKE.length|0];
+ if(phase==='vote')return Live.chat(u,String(1+(Math.random()*4|0)),true);
+ Live.chat(u,Math.random()<.5?'ABC'[correct]:'ABC'[Math.random()*3|0],true);
+ if(Math.random()<.01)Live.gift(u,'Trandafir',1,true);
+}
+function clearSim(){gifters.forEach((d,n)=>{if(players.get(n)?.sim)gifters.delete(n)});goal=0;players.forEach((p,n)=>{if(p.sim){players.delete(n);answers.delete(n);votes.delete(n)}});board();render()}
+
+// Legătura cu programul de pe PC (pasul 3). Dacă nu rulează, quiz-ul merge singur în mod test.
+function connect(){
+ let ws;try{ws=new WebSocket('ws://localhost:8765')}catch(e){return}
+ ws.onopen=()=>{sim=false;clearSim();$('simS').textContent='OPRIT (chat real)'};
+ ws.onmessage=e=>{try{const d=JSON.parse(e.data);
+  if(d.type==='chat')Live.chat(d.user,d.text);
+  if(d.type==='gift')Live.gift(d.user,d.gift,d.diamonds);
+  if(d.type==='follow')Live.follow(d.user);
+  if(d.type==='join')Live.join(d.user);}catch(err){}};
+ ws.onclose=()=>setTimeout(connect,3000);
+}
+
+let last=performance.now();
+setInterval(()=>{
+ const now=performance.now(),dt=(now-last)/1000;last=now;
+ if(paused)return;
+ left-=dt;
+ $('timer').textContent=phase==='ask'?`⏱ ${Math.max(0,Math.ceil(left))} · ${answers.size} răspunsuri`:phase==='reveal'?`${answers.size} răspunsuri`:phase==='vote'?`⏱ ${Math.max(0,Math.ceil(left))}`:'';
+ $('fill').style.width=phase==='ask'?Math.max(0,left/ASK_TIME*100)+'%':phase==='vote'?Math.max(0,left/12*100)+'%':'0%';
+ if(left<=0)phase==='ask'?reveal():phase==='vote'?endVote():next();
+},100);
+setInterval(simulate,250);
+
+addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(k==='s'){sim=!sim;if(!sim)clearSim();$('simS').textContent=sim?'PORNIT':'OPRIT'}
+ if(k==='v'){voice=!voice;$('voS').textContent=voice?'PORNITĂ':'OPRITĂ';if(voice)say('Salut! Sunt Nea Bufniță.');else window.speechSynthesis&&speechSynthesis.cancel()}
+ if(k===' '){e.preventDefault();paused=!paused;toast(paused?'PAUZĂ':'')}
+ if(k==='r'&&confirm('Ștergi clasamentul?')){players.clear();answers.clear();gifters.clear();goal=0;render();save();board()}
+ const G={g:['Trandafir',1],j:['Parfum',20],k:['Cadou mare',100]}[k];if(G&&sim)Live.gift('test·Sponsor',G[0],G[1],true);
+ if(k==='h')$('panel').hidden=!$('panel').hidden;
+});
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);Object.assign($('stage').style,{transform:`scale(${s})`,left:(innerWidth-1080*s)/2+'px',top:(innerHeight-1920*s)/2+'px'})}
+addEventListener('resize',fit);const Q=new URLSearchParams(location.search);
+if(Q.has('test')){sim=true;$('simS').textContent='PORNIT'}
+if(Q.has('voce')){voice=true;$('voS').textContent='PORNITĂ'}
+fit();render();startVote();connect();
+</script>
+</body>
+</html>
