@@ -351,7 +351,10 @@ addEventListener('keydown',e=>{
  const G={g:['Trandafir',1],j:['Parfum',20],k:['Cadou mare',100]}[k];if(G&&sim)Live.gift('test·Sponsor',G[0],G[1],true);
  if(k==='h')$('panel').hidden=!$('panel').hidden;
 });
-function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);Object.assign($('stage').style,{transform:`scale(${s})`,left:(innerWidth-1080*s)/2+'px',top:(innerHeight-1920*s)/2+'px'})}
+function fit(){const r=new URLSearchParams(location.search).has('rot');
+ // ?rot=1: desenează culcat, ca să folosească toată lățimea; sursa se rotește înapoi în LIVE Studio
+ const W=r?1920:1080,H=r?1080:1920,s=Math.min(innerWidth/W,innerHeight/H),x=(innerWidth-W*s)/2,y=(innerHeight-H*s)/2;
+ Object.assign($('stage').style,{transform:r?`rotate(90deg) scale(${s})`:`scale(${s})`,left:(r?x+W*s:x)+'px',top:y+'px'})}
 addEventListener('resize',fit);const Q=new URLSearchParams(location.search);
 if(Q.has('test')){sim=true;$('simS').textContent='PORNIT'}
 if(Q.has('info')){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:45%;z-index:9;background:#000d;color:#0f0;font:bold 5vw sans-serif;text-align:center;padding:2vw';
